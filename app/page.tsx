@@ -64,6 +64,33 @@ function FeatureCard({
   );
 }
 
+function LeadershipCard({
+  title,
+  body,
+  evidence,
+}: {
+  title: string;
+  body: string;
+  evidence: string[];
+}) {
+  return (
+    <article className="flex h-full flex-col rounded-[1.75rem] border border-slate-900/10 bg-white p-6 shadow-[0_20px_50px_rgba(15,23,42,0.05)]">
+      <h3 className="text-xl font-semibold tracking-[-0.05em] text-slate-950">{title}</h3>
+      <p className="mt-3 text-sm leading-7 text-slate-600">{body}</p>
+      <div className="mt-auto flex flex-wrap gap-2 pt-5">
+        {evidence.map((item) => (
+          <span
+            key={item}
+            className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-600"
+          >
+            {item}
+          </span>
+        ))}
+      </div>
+    </article>
+  );
+}
+
 function getStartYear(period: string) {
   const match = period.match(/^(\d{4})\./);
   return match?.[1] ?? period.slice(0, 4);
@@ -362,6 +389,22 @@ export default async function Home() {
                 body="AI 추천, 이미지 크롭, RAG 기반 사내 지식 검색처럼 실제 업무 흐름에 붙는 기능을 구현해 왔습니다."
               />
             </Reveal>
+          </div>
+        </div>
+      </section>
+
+      <section id="leadership" className="border-t border-stone-900/10 bg-[#f6f1e8] py-20">
+        <div className="mx-auto max-w-7xl px-6">
+          <Reveal>
+            <SectionTitle title="LEADERSHIP" subtitle="팀장 역할에서는 표준과 방향을 정리해, 팀이 안정적으로 일할 수 있게 만들었습니다." />
+          </Reveal>
+
+          <div className="mt-10 grid items-stretch gap-5 lg:grid-cols-3">
+            {data.leadershipHighlights.map((item, index) => (
+              <Reveal key={item.title} delay={index * 90} className="h-full">
+                <LeadershipCard {...item} />
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>

@@ -51,6 +51,12 @@ export type CertificationItem = {
   issuer: string;
 };
 
+export type LeadershipHighlight = {
+  title: string;
+  body: string;
+  evidence: string[];
+};
+
 export type ResumeData = {
   name: string;
   role: string;
@@ -62,6 +68,7 @@ export type ResumeData = {
   heroStats: HeroStat[];
   heroTags: string[];
   featuredProjects: FeaturedProject[];
+  leadershipHighlights: LeadershipHighlight[];
   career: CareerCompany[];
   skills: SkillGroup[];
   education: EducationItem[];
@@ -106,6 +113,23 @@ const resumeData: ResumeData = {
     "MySQL",
     "Elasticsearch",
     "LibreChat",
+  ],
+  leadershipHighlights: [
+    {
+      title: "팀이 일하기 쉬운 표준을 만들었습니다",
+      body: "개인별 역량 차이를 인정하되, API 응답 규격, 예외 처리, 마켓 매칭 기준처럼 팀 전체가 따라야 할 기준은 명확하게 정리했습니다.",
+      evidence: ["API 응답 및 예외 처리 표준화", "카테고리/상품 데이터 표준화", "운영 기준 정리"],
+    },
+    {
+      title: "전환과 운영을 함께 이끌었습니다",
+      body: "레거시를 새로운 구조로 옮길 때 단순 구현보다 영향 범위와 전환 순서를 먼저 정리해서, 팀이 혼선 없이 이어받을 수 있게 만들었습니다.",
+      evidence: ["Java Spring 리뉴얼", "인터페이스 재설계", "단계적 전환 안정화"],
+    },
+    {
+      title: "의견 차이를 기준으로 조율했습니다",
+      body: "개발 방향이 다를 때는 감이 아니라 객관적인 대안과 영향 범위, 우선순위를 기준으로 맞춰서 의사결정을 정리했습니다.",
+      evidence: ["객관적 대안 비교", "상호 피드백", "우선순위 기준 정리"],
+    },
   ],
   featuredProjects: [
     {
@@ -152,7 +176,7 @@ const resumeData: ResumeData = {
       role: "풀스택 개발자 / 팀장",
       domains: "이커머스 SaaS, 상품 관리, 주문/배송, AI 서비스, 클라우드 운영",
       intro:
-        "상품, 주문, 배송, AI, 인프라까지 이커머스 핵심 흐름을 전반적으로 다루며 시스템을 운영·개선했습니다.",
+        "상품, 주문, 배송, AI, 인프라까지 이커머스 핵심 흐름을 전반적으로 다루며 시스템을 운영·개선했고, 팀장으로서 표준과 방향을 정리해 팀이 일하기 쉬운 구조를 만들었습니다.",
       items: [
         {
           title: "AI 서비스 운영",

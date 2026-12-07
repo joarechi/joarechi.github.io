@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "preview": "node scripts/serve-out.mjs",
     "start": "next start",
     "lint": "next lint"
   },
