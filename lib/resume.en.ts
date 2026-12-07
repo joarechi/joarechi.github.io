@@ -1,5 +1,7 @@
 // DRAFT English translation of lib/resume.ts — not yet reviewed by the owner. Keep in sync with the Korean source.
 import type { ResumeData } from "./resume";
+import { pdfOnly, pick } from "./variant";
+
 
 const resumeDataEn: ResumeData = {
   name: "Doohyun Cho",
@@ -37,7 +39,7 @@ const resumeDataEn: ResumeData = {
       domains: "WinForms-based solution, user/headquarters web, search/product integration, server infrastructure/security",
       intro:
         "WinForms-based solution company. Responsible for introducing a search engine, product change detection, marketplace integration, user web/headquarters web renewal, and server management/monitoring/security system implementation.",
-      stack: ["Elasticsearch", "React", "Express", "Redis", "BullMQ", "MariaDB", "Ansible", "Grafana", "Prometheus", "Loki", "CrowdSec"],
+      stack: ["Elasticsearch", "React", "Express", "Redis", "BullMQ", "MariaDB", "Ansible", "Grafana", "Prometheus", "Loki", ...pdfOnly("CrowdSec")],
       items: [
         {
           title: "Search · Product Integration",
@@ -69,13 +71,19 @@ const resumeDataEn: ResumeData = {
           title: "Infrastructure · Security · Monitoring",
           period: "2026.07 ~ Present",
           role: "",
-          domains: "Ansible server management, Grafana + Prometheus monitoring, CrowdSec, DB audit logging",
-          skills: ["Ansible", "Grafana", "Prometheus", "CrowdSec", "MariaDB", "rsyslog", "Grafana Alloy", "Loki"],
+          domains: pick("Ansible server management, Grafana + Prometheus monitoring, SSH blocking, DB audit logging", "Ansible server management, Grafana + Prometheus monitoring, CrowdSec, DB audit logging"),
+          skills: ["Ansible", "Grafana", "Prometheus", ...pdfOnly("CrowdSec"), "MariaDB", ...pdfOnly("rsyslog", "Grafana Alloy"), "Loki"],
           bullets: [
             "Managed configuration of 50 tenant DB servers and app/Elasticsearch servers in bulk with Ansible",
             "Built Grafana + Prometheus monitoring — Discord alerts on server restart, downtime, or resource threshold breaches",
-            "Introduced CrowdSec — automatically blocks tens of thousands of SSH brute-force login attempts per week",
-            "Built DB audit logging (MariaDB audit log → rsyslog → Grafana Alloy → Loki → Grafana) — lookup of who changed what and when on production DBs",
+            pick(
+              "Built automated blocking of SSH brute-force attempts",
+              "Introduced CrowdSec — automatically blocks tens of thousands of SSH brute-force login attempts per week",
+            ),
+            pick(
+              "Built DB access and change audit logging",
+              "Built DB audit logging (MariaDB audit log → rsyslog → Grafana Alloy → Loki → Grafana) — lookup of who changed what and when on production DBs",
+            ),
           ],
           achievements: [],
         },
@@ -573,7 +581,7 @@ const resumeDataEn: ResumeData = {
     },
     {
       category: "DevOps & Infrastructure",
-      items: ["Kubernetes", "Docker", "ArgoCD", "GitOps", "Ansible", "Grafana", "Prometheus", "Loki", "Grafana Alloy", "CrowdSec", "Git", "GitHub", "SVN"],
+      items: ["Kubernetes", "Docker", "ArgoCD", "GitOps", "Ansible", "Grafana", "Prometheus", "Loki", ...pdfOnly("Grafana Alloy", "CrowdSec"), "Git", "GitHub", "SVN"],
     },
     {
       category: "Mobile",

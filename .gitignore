@@ -44,3 +44,4 @@ docs/
 
 # 비공개 산출물 (이력서 PDF)
 dist-private/
+.out-web-parked/

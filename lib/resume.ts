@@ -1,3 +1,5 @@
+import { pdfOnly, pick } from "./variant";
+
 export type CareerItem = {
   title: string;
   period: string;
@@ -112,7 +114,7 @@ const resumeData: ResumeData = {
       domains: "WinForms 기반 솔루션, 사용자·본사 웹, 검색·상품 연동, 서버 인프라·보안",
       intro:
         "WinForms 기반 솔루션 회사. 검색엔진 도입, 상품 변동 체크, 마켓 연동, 사용자웹·본사웹 리뉴얼, 서버 관리·모니터링·보안 체계 도입을 맡고 있습니다.",
-      stack: ["Elasticsearch", "React", "Express", "Redis", "BullMQ", "MariaDB", "Ansible", "Grafana", "Prometheus", "Loki", "CrowdSec"],
+      stack: ["Elasticsearch", "React", "Express", "Redis", "BullMQ", "MariaDB", "Ansible", "Grafana", "Prometheus", "Loki", ...pdfOnly("CrowdSec")],
       items: [
         {
           title: "검색 · 상품 연동",
@@ -144,13 +146,16 @@ const resumeData: ResumeData = {
           title: "인프라 · 보안 · 모니터링",
           period: "2026.07 ~ 현재",
           role: "",
-          domains: "Ansible 서버 관리, Grafana + Prometheus 모니터링, CrowdSec, DB 감사기록",
-          skills: ["Ansible", "Grafana", "Prometheus", "CrowdSec", "MariaDB", "rsyslog", "Grafana Alloy", "Loki"],
+          domains: pick("Ansible 서버 관리, Grafana + Prometheus 모니터링, SSH 차단, DB 감사기록", "Ansible 서버 관리, Grafana + Prometheus 모니터링, CrowdSec, DB 감사기록"),
+          skills: ["Ansible", "Grafana", "Prometheus", ...pdfOnly("CrowdSec"), "MariaDB", ...pdfOnly("rsyslog", "Grafana Alloy"), "Loki"],
           bullets: [
             "테넌트 DB 서버 50대와 앱·Elasticsearch 서버 설정을 Ansible로 일괄 관리",
             "Grafana + Prometheus 모니터링 구축 — 서버 재시작·다운·자원 임계치 도달 시 Discord 알림",
-            "CrowdSec 도입 — 주당 수만 건의 SSH 무차별 로그인 시도 자동 차단",
-            "DB 감사기록 구축(MariaDB 감사 로그 → rsyslog → Grafana Alloy → Loki → Grafana) — 운영 DB 변경을 누가·언제·무엇을 했는지 조회",
+            pick("SSH 무차별 대입 시도 자동 차단 체계 구축", "CrowdSec 도입 — 주당 수만 건의 SSH 무차별 로그인 시도 자동 차단"),
+            pick(
+              "DB 접근·변경 감사기록 구축",
+              "DB 감사기록 구축(MariaDB 감사 로그 → rsyslog → Grafana Alloy → Loki → Grafana) — 운영 DB 변경을 누가·언제·무엇을 했는지 조회",
+            ),
           ],
           achievements: [],
         },
@@ -648,7 +653,7 @@ const resumeData: ResumeData = {
     },
     {
       category: "DevOps & Infrastructure",
-      items: ["Kubernetes", "Docker", "ArgoCD", "GitOps", "Ansible", "Grafana", "Prometheus", "Loki", "Grafana Alloy", "CrowdSec", "Git", "GitHub", "SVN"],
+      items: ["Kubernetes", "Docker", "ArgoCD", "GitOps", "Ansible", "Grafana", "Prometheus", "Loki", ...pdfOnly("Grafana Alloy", "CrowdSec"), "Git", "GitHub", "SVN"],
     },
     {
       category: "Mobile",
