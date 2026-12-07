@@ -33,6 +33,11 @@ const candidates = [
 ].filter(Boolean);
 const chrome = candidates.find((p) => existsSync(p));
 
+if (process.env.CI) {
+  console.log("[pdf] CI 환경이라 PDF 생성을 건너뜀 (공개 배포에는 PDF 불필요)");
+  process.exit(0);
+}
+
 if (!chrome) {
   console.warn("[pdf] Chrome/Chromium을 찾지 못해 PDF 생성을 건너뜀 (CHROME_PATH로 지정 가능)");
   process.exit(0);
