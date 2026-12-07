@@ -4,24 +4,6 @@ import type { CareerCompany, FeaturedProject, SideProject } from "@/lib/resume";
 
 // 디자인 기준: docs/design-notes.md (흰 바탕, 시스템 폰트, 강조색 #0066cc 하나, 표·목록 기반)
 
-// "[확인: ...]" 자리표시는 배포 전에 채워야 하므로 눈에 띄게 표시한다.
-function Fill({ text }: { text: string }) {
-  const parts = text.split(/(\[확인[^\]]*\])/g).filter(Boolean);
-  return (
-    <>
-      {parts.map((part, index) =>
-        part.startsWith("[확인") ? (
-          <mark key={index} className="bg-amber-100 text-amber-900">
-            {part}
-          </mark>
-        ) : (
-          <span key={index}>{part}</span>
-        ),
-      )}
-    </>
-  );
-}
-
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section id={id} className="border-t border-[#d2d2d7] py-10 md:py-14">
@@ -35,16 +17,14 @@ function List({ items }: { items: string[] }) {
   return (
     <ul className="list-disc space-y-1 pl-5 marker:text-[#86868b]">
       {items.map((item) => (
-        <li key={item}>
-          <Fill text={item} />
-        </li>
+        <li key={item}>{item}</li>
       ))}
     </ul>
   );
 }
 
 function Comma({ items }: { items: string[] }) {
-  return <Fill text={items.join(", ")} />;
+  return <>{items.join(", ")}</>;
 }
 
 // 기간 | 내용 두 칸 줄 맞춤 (폰에서는 위아래)
@@ -83,7 +63,7 @@ function CareerBlock({ company, period, role, intro, items, open }: CareerCompan
           <details key={`${item.title}-${item.period}`} className="group" open={open}>
             <summary className={`grid cursor-pointer list-none gap-x-6 py-3 ${COLS} [&::-webkit-details-marker]:hidden`}>
               <span className="text-[15px] tabular-nums text-[#6e6e73]">
-                <Fill text={item.period} />
+                {item.period}
               </span>
               <span>
                 <span className="font-semibold">{item.title}</span>
@@ -152,7 +132,7 @@ function AppRow({ name, subtitle, platform, status, desc, points, links }: SideP
         <span className="text-[#6e6e73]"> · {subtitle}</span>
       </h3>
       <p className="text-[15px] text-[#6e6e73]">
-        <Fill text={platform} />
+        {platform}
       </p>
       <p className="mt-1 text-[#424245]">{desc}</p>
       <div className="mt-1 text-[15px]">
@@ -241,15 +221,6 @@ export default async function Home() {
         </div>
       </Section>
 
-      <Section id="apps" title="개인 프로젝트 · 두두랩스">
-        <p className="mb-3 text-[#424245]">{data.sideProjectsIntro}</p>
-        <div className="divide-y divide-[#e8e8ed] border-t border-[#e8e8ed]">
-          {data.sideProjects.map((project) => (
-            <AppRow key={project.name} {...project} />
-          ))}
-        </div>
-      </Section>
-
       <Section id="education" title="학력 · 자격">
         <div className="divide-y divide-[#e8e8ed] border-t border-[#e8e8ed]">
           {data.education.map((item) => (
@@ -266,6 +237,15 @@ export default async function Home() {
               <span className="font-semibold">{item.name}</span>
               <span className="text-[#6e6e73]"> · {item.issuer}</span>
             </Row>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="apps" title="개인 프로젝트">
+        <p className="mb-3 text-[#424245]">{data.sideProjectsIntro}</p>
+        <div className="divide-y divide-[#e8e8ed] border-t border-[#e8e8ed]">
+          {data.sideProjects.map((project) => (
+            <AppRow key={project.name} {...project} />
           ))}
         </div>
       </Section>

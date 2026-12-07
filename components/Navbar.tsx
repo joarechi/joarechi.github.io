@@ -6,8 +6,8 @@ const navLinks = [
   { href: "#summary", label: "경력" },
   { href: "#skills", label: "기술" },
   { href: "#projects", label: "프로젝트" },
-  { href: "#apps", label: "개인 프로젝트" },
   { href: "#education", label: "학력" },
+  { href: "#apps", label: "개인 프로젝트" },
 ];
 
 export default function Navbar() {
