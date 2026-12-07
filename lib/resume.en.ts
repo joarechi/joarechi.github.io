@@ -46,14 +46,11 @@ const resumeDataEn: ResumeData = {
           domains: "Elasticsearch search implementation, UDC product multi-field change detection, GS Market integration (all solo)",
           skills: ["Elasticsearch", "Search indexing", "DB synchronization", "Product collection", "Marketplace API integration"],
           bullets: [
-            "Elasticsearch implementation (solo): built the server, designed index templates and indices, and implemented the indexing system with DB → Elasticsearch synchronization",
-            "UDC product multi-field change detection (solo): designed and implemented on top of the existing wholesaler collector, checking 6 fields at once — stock status, price, option name, product name, detailed description, images (previously one field per day)",
+            "Elasticsearch implementation (solo): built the server, designed index templates and indices, and implemented the indexing system with DB → Elasticsearch synchronization — screen load for customers with over 1 million records: over 15 seconds → under 1 second",
+            "UDC product multi-field change detection (solo): designed and implemented on top of the existing wholesaler collector, checking 6 fields at once — stock status, price, option name, product name, detailed description, images (previously one field per day) — about 500 suppliers / about 7 million products, change-reflection cycle 1 week → 2–3 days",
             "GS Market integration (solo): covered the full process of product registration/modification, order collection, invoice transmission, claim collection, and inquiry collection/response. Development under 1 month, about 3 months including partner coordination and integration testing",
           ],
-          achievements: [
-            "Reduced screen load time for customers with over 1 million records — previously over 15 seconds due to DB LIKE search and lack of per-tenant DB normalization — to under 1 second",
-            "Change-reflection cycle for about 500 suppliers / about 7 million products: 1 week → 2–3 days",
-          ],
+          achievements: [],
         },
         {
           title: "Web Renewal",
@@ -64,12 +61,9 @@ const resumeDataEn: ResumeData = {
           bullets: [
             "Migrated user web and headquarters web from PHP to React + Express",
             "Separated the API server and worker layer",
-            "Moved bulk Excel processing to a Redis + BullMQ queue-based background worker",
+            "Moved bulk Excel processing to a Redis + BullMQ queue-based background worker — the screen no longer freezes during processing and multiple jobs can be queued at once",
           ],
-          achievements: [
-            "Screen no longer freezes during bulk Excel processing",
-            "Multiple jobs can be queued simultaneously while other work continues",
-          ],
+          achievements: [],
         },
         {
           title: "Infrastructure · Security · Monitoring",
@@ -78,10 +72,10 @@ const resumeDataEn: ResumeData = {
           domains: "Ansible server management, Grafana + Prometheus monitoring, CrowdSec, DB audit logging",
           skills: ["Ansible", "Grafana", "Prometheus", "CrowdSec", "MariaDB", "rsyslog", "Grafana Alloy", "Loki"],
           bullets: [
-            "Introduced Ansible into a server environment with no management system (previously dependent on the hosting provider's reboot/migration during outages) — applied configuration in bulk to 50 tenant DB servers and app/Elasticsearch servers",
-            "Built Grafana + Prometheus monitoring — Discord alerts on server restart, downtime, or resource threshold breaches, detecting issues before the hosting provider did",
+            "Managed configuration of 50 tenant DB servers and app/Elasticsearch servers in bulk with Ansible",
+            "Built Grafana + Prometheus monitoring — Discord alerts on server restart, downtime, or resource threshold breaches",
             "Introduced CrowdSec — automatically blocks tens of thousands of SSH brute-force login attempts per week",
-            "Built DB audit logging (MariaDB audit log → rsyslog → Grafana Alloy → Loki → Grafana) — enables lookup of who did what and when on production DB changes, preventing recurring incidents caused by the lack of change history tracking",
+            "Built DB audit logging (MariaDB audit log → rsyslog → Grafana Alloy → Loki → Grafana) — lookup of who changed what and when on production DBs",
           ],
           achievements: [],
         },
@@ -128,8 +122,8 @@ const resumeDataEn: ResumeData = {
           role: "",
           domains: "Migrated API servers, new web servers, workers, etc. to Kubernetes and introduced ArgoCD blue-green deployment",
           skills: ["Kubernetes", "ArgoCD", "Blue-green deployment"],
-          bullets: [],
-          achievements: ["Eliminated service downtime during deployments (zero-downtime deploys)"],
+          bullets: ["Migrated API servers, new web servers, workers, etc. to Kubernetes and introduced ArgoCD blue-green deployment — moved to zero-downtime deploys"],
+          achievements: [],
         },
         {
           title: "Added RAG to Internal AI Platform",

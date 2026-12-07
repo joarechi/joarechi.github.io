@@ -152,7 +152,9 @@ function Company({ company, index, lang, t }: { company: CareerCompany; index: n
             <div key={`${item.title}-${item.period}`} className={`item ${item.bullets.length + item.achievements.length > 0 ? "has-list" : ""} ${printBrief(itemIndex) ? "print-brief break-inside-avoid" : ""}`}>
               <p className="ttl flex flex-wrap items-baseline gap-x-2">
                 <span className="font-semibold">{item.title}</span>
-                <span className="muted text-[14px] tabular-nums print:text-[8.5pt]">{item.period}</span>
+                {item.period ? (
+                  <span className="muted text-[14px] tabular-nums print:text-[8.5pt]">{item.period}</span>
+                ) : null}
               </p>
               <p className="dom muted text-[15px] print:text-[9pt]">{item.domains}</p>
               <List items={[...item.bullets, ...item.achievements]} lang={lang} />

@@ -121,14 +121,11 @@ const resumeData: ResumeData = {
           domains: "Elasticsearch 검색 도입, UDC 상품 다중 변동 체크, GS마켓 연동 (모두 단독)",
           skills: ["Elasticsearch", "검색 색인", "DB 동기화", "상품 수집", "마켓 API 연동"],
           bullets: [
-            "Elasticsearch 도입(단독): 서버 구축, 인덱스 템플릿·인덱스 설계, 색인 시스템과 DB → Elasticsearch 동기화 구현",
-            "UDC 상품 다중 변동 체크(단독): 기존 도매처 수집기 위에 설계·구현, 품절·가격·옵션명·상품명·상세설명·이미지 6개 항목 동시 체크(기존 하루 한 항목)",
+            "Elasticsearch 도입(단독): 서버 구축, 인덱스 템플릿·인덱스 설계, 색인 시스템과 DB → Elasticsearch 동기화 구현 — 100만 건 이상 고객 화면 로딩 15초 이상 → 1초 미만",
+            "UDC 상품 다중 변동 체크(단독): 기존 도매처 수집기 위에 설계·구현, 품절·가격·옵션명·상품명·상세설명·이미지 6개 항목 동시 체크(기존 하루 한 항목) — 도매처 약 500곳·상품 약 700만 개, 변동 반영 1주일 → 2~3일",
             "GS마켓 연동(단독): 상품 등록·수정, 주문 수집, 송장 전송, 클레임 수집, 문의 수집·답변 전 과정. 개발 1개월 미만, 업체 협의·통합테스트 포함 약 3개월",
           ],
-          achievements: [
-            "DB LIKE 검색과 테넌트별 DB 정규화 미비로 15초 이상 걸리던 100만 건 이상 고객 화면을 1초 미만으로 단축",
-            "도매처 약 500곳·상품 약 700만 개의 변동 반영 주기 1주일 → 2~3일",
-          ],
+          achievements: [],
         },
         {
           title: "웹 리뉴얼",
@@ -139,12 +136,9 @@ const resumeData: ResumeData = {
           bullets: [
             "사용자웹·본사웹을 PHP에서 React + Express로 전환",
             "API 서버와 워커 레이어 분리",
-            "엑셀 대량 처리를 Redis + BullMQ 큐 기반 백그라운드 워커로 이전",
+            "엑셀 대량 처리를 Redis + BullMQ 큐 기반 백그라운드 워커로 이전 — 처리 중에도 화면이 멈추지 않고 여러 작업을 동시에 접수",
           ],
-          achievements: [
-            "엑셀 대량 처리 중에도 화면이 멈추지 않음",
-            "여러 작업을 큐에 동시에 올려 두고 다른 업무 가능",
-          ],
+          achievements: [],
         },
         {
           title: "인프라 · 보안 · 모니터링",
@@ -153,10 +147,10 @@ const resumeData: ResumeData = {
           domains: "Ansible 서버 관리, Grafana + Prometheus 모니터링, CrowdSec, DB 감사기록",
           skills: ["Ansible", "Grafana", "Prometheus", "CrowdSec", "MariaDB", "rsyslog", "Grafana Alloy", "Loki"],
           bullets: [
-            "관리 체계가 없던 서버 환경(장애 시 호스팅사 재부팅·이관에 의존)에 Ansible 도입 — 테넌트 DB 서버 50대와 앱·Elasticsearch 서버 설정 일괄 적용",
-            "Grafana + Prometheus 모니터링 구축 — 서버 재시작·다운·자원 임계치를 Discord로 알려 호스팅사보다 먼저 감지",
+            "테넌트 DB 서버 50대와 앱·Elasticsearch 서버 설정을 Ansible로 일괄 관리",
+            "Grafana + Prometheus 모니터링 구축 — 서버 재시작·다운·자원 임계치 도달 시 Discord 알림",
             "CrowdSec 도입 — 주당 수만 건의 SSH 무차별 로그인 시도 자동 차단",
-            "DB 감사기록 구축(MariaDB 감사 로그 → rsyslog → Grafana Alloy → Loki → Grafana) — 운영 DB 변경을 누가·언제·무엇을 했는지 조회해 변경 이력 추적 부재로 인한 장애 재발 방지",
+            "DB 감사기록 구축(MariaDB 감사 로그 → rsyslog → Grafana Alloy → Loki → Grafana) — 운영 DB 변경을 누가·언제·무엇을 했는지 조회",
           ],
           achievements: [],
         },
@@ -203,8 +197,8 @@ const resumeData: ResumeData = {
           role: "",
           domains: "API 서버, 신규 웹 서버, 워커 등을 Kubernetes로 이관하고 ArgoCD 블루그린 배포 도입",
           skills: ["Kubernetes", "ArgoCD", "블루그린 배포"],
-          bullets: [],
-          achievements: ["배포 때마다 있던 서비스 중단을 없앰(무중단 배포)"],
+          bullets: ["API 서버, 신규 웹 서버, 워커 등을 Kubernetes로 이관하고 ArgoCD 블루그린 배포 도입 — 무중단 배포 전환"],
+          achievements: [],
         },
         {
           title: "사내 AI 플랫폼 RAG 추가",
