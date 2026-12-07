@@ -1,14 +1,3 @@
-export type FeaturedProject = {
-  title: string;
-  company: string;
-  period: string;
-  role: string;
-  problem: string;
-  solution: string;
-  result: string;
-  tech: string[];
-};
-
 export type CareerItem = {
   title: string;
   period: string;
@@ -78,7 +67,6 @@ export type ResumeData = {
   photo: string;
   showPhoto: boolean;
   bio: string;
-  featuredProjects: FeaturedProject[];
   leadershipHighlights: LeadershipHighlight[];
   career: CareerCompany[];
   sideProjectsIntro: string;
@@ -116,48 +104,6 @@ const resumeData: ResumeData = {
       evidence: ["객관적 대안 비교", "상호 피드백", "우선순위 기준 정리"],
     },
   ],
-  featuredProjects: [
-    {
-      title: "Elasticsearch 검색 도입",
-      company: "유피트코리아",
-      period: "2026.07 ~ 현재",
-      role: "유피트코리아. Elasticsearch 서버 구축부터 인덱스 설계, 색인·DB 동기화까지 단독으로 맡았습니다.",
-      problem: "DB LIKE 검색에 테넌트별 DB 정규화도 안 되어 있어, 100만 건 이상 고객은 화면 로딩이 15초 이상 걸렸습니다.",
-      solution: "Elasticsearch 서버를 구축하고 인덱스 템플릿·인덱스를 설계한 뒤, 색인 시스템과 DB → Elasticsearch 동기화를 구현했습니다.",
-      result: "같은 고객 화면 로딩 15초 이상 → 1초 미만.",
-      tech: ["Elasticsearch", "인덱스 템플릿", "DB 동기화"],
-    },
-    {
-      title: "UDC 상품 다중 변동 체크",
-      company: "유피트코리아",
-      period: "2026.07 ~ 현재",
-      role: "유피트코리아. 기존 도매처 수집기 위에 다중 변동 체크를 단독으로 설계·구현했습니다.",
-      problem: "도매처 약 500곳, 상품 약 700만 개의 변동을 하루 한 항목씩만 체크해 품절·가격 변동 전달이 늦었습니다.",
-      solution: "품절·가격·옵션명·상품명·상세설명·이미지 6개 항목을 한 번에 체크하도록 구조를 바꿨습니다.",
-      result: "전체 상품 변동 반영 주기 1주일 → 2~3일.",
-      tech: ["상품 수집", "변동 감지", "대용량 상품 데이터"],
-    },
-    {
-      title: "AI 서비스 기능 운영 및 고도화",
-      company: "가비아씨엔에스",
-      period: "2026.01 ~ 2026.05",
-      role: "상품명 분석 기반 키워드/카테고리 추천과 이미지 크롭 AI 서비스를 운영하고 고도화했습니다.",
-      problem: "추천 로직과 이미지 처리 결과가 실무 규칙과 완전히 맞지 않아 운영 품질 보완이 필요했습니다.",
-      solution: "추천 규칙을 업무 기준에 맞게 튜닝하고, 에지 케이스 예외 처리와 품질 모니터링을 보완했습니다.",
-      result: "정확도와 운영 효율을 함께 끌어올리고, AI 기능을 업무 프로세스에 안정적으로 안착시켰습니다.",
-      tech: ["Python", "FastAPI", "PyTorch", "torchvision", "Faster R-CNN", "OpenCV"],
-    },
-    {
-      title: "Java Spring 리뉴얼",
-      company: "가비아씨엔에스",
-      period: "2021.01 ~ 2023.12",
-      role: "C# WinForm 기반 마켓 관리 솔루션과 Windows Service 백엔드를 Java Spring Boot API로 전환했습니다.",
-      problem: "OS 종속 구조와 레거시 인터페이스 때문에 유지보수와 확장이 어려웠습니다.",
-      solution: "WinForm과 신규 API 서버 간 인터페이스를 재설계하고 통신 구조를 단순화했습니다.",
-      result: "서버 응답 시간 평균 300ms 단축과 월 80시간 운영 리소스 절감을 달성했습니다.",
-      tech: ["Java", "Spring Boot", "JPA", "MyBatis"],
-    },
-  ],
   career: [
     {
       company: "유피트코리아",
@@ -175,14 +121,13 @@ const resumeData: ResumeData = {
           domains: "Elasticsearch 검색 도입, UDC 상품 다중 변동 체크, GS마켓 연동 (모두 단독)",
           skills: ["Elasticsearch", "검색 색인", "DB 동기화", "상품 수집", "마켓 API 연동"],
           bullets: [
-            "Elasticsearch 서버 구축, 인덱스 템플릿·인덱스 설계, 색인 시스템과 DB → Elasticsearch 동기화 구현",
-            "UDC 상품 다중 변동 체크: 기존 도매처 수집기 위에 설계·구현. 도매처 약 500곳, 상품 약 700만 개 대상으로 품절·가격·옵션명·상품명·상세설명·이미지 6개 항목 동시 체크(기존 하루 한 항목)",
-            "GS마켓 연동: 상품 등록·수정, 주문 수집, 송장 전송, 클레임 수집, 문의 수집·답변 전 과정",
+            "Elasticsearch 도입(단독): 서버 구축, 인덱스 템플릿·인덱스 설계, 색인 시스템과 DB → Elasticsearch 동기화 구현",
+            "UDC 상품 다중 변동 체크(단독): 기존 도매처 수집기 위에 설계·구현, 품절·가격·옵션명·상품명·상세설명·이미지 6개 항목 동시 체크(기존 하루 한 항목)",
+            "GS마켓 연동(단독): 상품 등록·수정, 주문 수집, 송장 전송, 클레임 수집, 문의 수집·답변 전 과정. 개발 1개월 미만, 업체 협의·통합테스트 포함 약 3개월",
           ],
           achievements: [
             "DB LIKE 검색과 테넌트별 DB 정규화 미비로 15초 이상 걸리던 100만 건 이상 고객 화면을 1초 미만으로 단축",
-            "전체 상품 변동 반영 주기 1주일 → 2~3일",
-            "GS마켓 연동 개발 1개월 미만, 업체 협의·통합테스트 포함 약 3개월에 완료",
+            "도매처 약 500곳·상품 약 700만 개의 변동 반영 주기 1주일 → 2~3일",
           ],
         },
         {
@@ -209,16 +154,11 @@ const resumeData: ResumeData = {
           skills: ["Ansible", "Grafana", "Prometheus", "CrowdSec", "MariaDB", "rsyslog", "Grafana Alloy", "Loki"],
           bullets: [
             "관리 체계가 없던 서버 환경(장애 시 호스팅사 재부팅·이관에 의존)에 Ansible 도입 — 테넌트 DB 서버 50대와 앱·Elasticsearch 서버 설정 일괄 적용",
-            "Grafana + Prometheus 모니터링 구축, 서버 재시작·다운·자원 임계치 도달 시 Discord 알림",
-            "CrowdSec 도입으로 SSH 무차별 로그인 시도 자동 차단",
-            "운영 DB 변경 이력 추적 부재로 인한 장애 재발 방지를 위해 DB 감사기록 구축: MariaDB 감사 로그 → rsyslog → Grafana Alloy → Loki → Grafana",
+            "Grafana + Prometheus 모니터링 구축 — 서버 재시작·다운·자원 임계치를 Discord로 알려 호스팅사보다 먼저 감지",
+            "CrowdSec 도입 — 주당 수만 건의 SSH 무차별 로그인 시도 자동 차단",
+            "DB 감사기록 구축(MariaDB 감사 로그 → rsyslog → Grafana Alloy → Loki → Grafana) — 운영 DB 변경을 누가·언제·무엇을 했는지 조회해 변경 이력 추적 부재로 인한 장애 재발 방지",
           ],
-          achievements: [
-            "DB 서버 50대 설정을 한 번에 적용·관리",
-            "서버 이상을 호스팅사보다 먼저 감지",
-            "주당 수만 건의 SSH 무차별 로그인 시도 자동 차단",
-            "운영 DB 작업을 누가·언제·무엇을 했는지 조회 가능",
-          ],
+          achievements: [],
         },
       ],
     },
@@ -229,24 +169,20 @@ const resumeData: ResumeData = {
       domains: "이커머스 SaaS, 상품 관리, 주문/배송, AI 서비스, 클라우드 운영",
       intro:
         "이커머스 SaaS의 상품·주문·배송·AI 기능과 인프라를 개발·운영했고, 팀장을 맡았습니다.",
-      stack: ["Java", "Spring Boot", "JPA", "MyBatis", "NestJS", "Python", "FastAPI", "PyTorch", "OpenCV", "Elasticsearch", "LibreChat", "RAG", "Vector DB"],
+      stack: ["Java", "Spring Boot", "JPA", "MyBatis", "NestJS", "Kubernetes", "ArgoCD", "Python", "FastAPI", "PyTorch", "OpenCV", "Elasticsearch", "LibreChat", "RAG", "Vector DB"],
       items: [
         {
           title: "AI 서비스 운영",
           period: "2025.11 ~ 2026.05",
           role: "",
-          domains: "상품 상세 이미지 크롭, 키워드/카테고리 추천",
-          skills: ["AI", "추천 로직", "이미지 처리", "운영 고도화"],
+          domains: "상품명 기반 카테고리 자동 추천, 상세 이미지 크롭",
+          skills: ["Python", "FastAPI", "PyTorch", "OpenCV", "카테고리 추천", "이미지 처리"],
           bullets: [
-            "상품명 분석 기반 키워드/카테고리 추천 로직 튜닝",
-            "상세설명 이미지 크롭 AI 서비스 품질 모니터링",
-            "오인식 등 에지 케이스 예외 처리 로직 보완",
+            "상품 등록 시 상품명으로 카테고리 자동 추천",
+            "엑셀 업로드로 최대 5천 건 카테고리 일괄 추천",
+            "상세설명 이미지 크롭 AI 서비스 품질 모니터링, 오인식 등 예외 처리 보완",
           ],
-          achievements: [
-            "실무 비즈니스 규칙에 맞춘 추천 정확도 개선",
-            "이미지 크롭 서비스 운영 효율 향상",
-            "AI 기능 품질 모니터링 체계 확보",
-          ],
+          achievements: [],
         },
         {
           title: "상품/배송 시스템",
@@ -259,11 +195,16 @@ const resumeData: ResumeData = {
             "주문관리 DB 설계 및 검색엔진 색인 구조 설계",
             "배송관리 API 개발 및 안정화",
           ],
-          achievements: [
-            "상품관리 SaaS 런칭 완료",
-            "주문 검색 성능 최적화",
-            "배송 데이터 처리 안정성 향상",
-          ],
+          achievements: ["상품관리 SaaS 런칭 완료"],
+        },
+        {
+          title: "Kubernetes · ArgoCD 블루그린 배포",
+          period: "",
+          role: "",
+          domains: "API 서버, 신규 웹 서버, 워커 등을 Kubernetes로 이관하고 ArgoCD 블루그린 배포 도입",
+          skills: ["Kubernetes", "ArgoCD", "블루그린 배포"],
+          bullets: [],
+          achievements: ["배포 때마다 있던 서비스 중단을 없앰(무중단 배포)"],
         },
         {
           title: "사내 AI 플랫폼 RAG 추가",
@@ -349,17 +290,14 @@ const resumeData: ResumeData = {
           title: "Java Spring 리뉴얼",
           period: "2022.01 ~ 2022.09",
           role: "",
-          domains: "레거시 웹서비스 정리, 메인·상품·배송·재고 API 통합 전환",
-          skills: ["Java", "Spring Boot", "API 통합", "레거시 현대화"],
+          domains: "C# WinForm 마켓 관리 솔루션·Windows Service 백엔드를 Java Spring Boot API로 전환",
+          skills: ["Java", "Spring Boot", "JPA", "MyBatis"],
           bullets: [
-            "레거시 웹서비스 정리 및 구조 단순화",
-            "메인·상품·배송·재고 API 통합 전환",
-            "Java Spring 기반 백엔드 구조 재정비",
+            "C# WinForm 마켓 관리 솔루션·Windows Service 백엔드를 Java Spring Boot API로 전환",
+            "메인·상품·배송·재고 API 통합 전환, 레거시 웹서비스 정리",
+            "WinForm과 신규 API 서버 간 인터페이스 재설계, 통신 구조 단순화",
           ],
-          achievements: [
-            "서비스 구조 단순화",
-            "유지보수성과 확장성 향상",
-          ],
+          achievements: ["서버 응답 시간 평균 300ms 단축, 월 80시간 운영 리소스 절감"],
         },
         {
           title: "표준 카테고리 매칭",
@@ -450,7 +388,7 @@ const resumeData: ResumeData = {
       domains: "항공권 예약, 제휴 API, 결제, 환불 자동화",
       intro:
         "항공 제휴 API와 결제 플랫폼을 구축하고 예약·결제·환불 흐름의 자동화를 맡았습니다.",
-      stack: ["SOAP", "KCP", "올앳", "네이버페이", "스마일페이", "카카오 알림톡"],
+      stack: [".NET", "Go(API)", "MSSQL", "SOAP", "KCP", "올앳", "네이버페이", "스마일페이", "카카오 알림톡"],
       items: [
         {
           title: "네이버페이 연동",
@@ -661,7 +599,7 @@ const resumeData: ResumeData = {
           skills: ["서버 이중화", "포인트 결제", "HA", ".NET"],
           bullets: [
             "CJ 제휴 포인트 결제 연동",
-            "이중화 서버 시스템 구축",
+            "서버 3대 이중화 구성",
             "장애 대응 구조 정비",
           ],
           achievements: [

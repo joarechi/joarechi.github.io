@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { CareerCompany, FeaturedProject, ResumeData, SideProject } from "@/lib/resume";
+import type { CareerCompany, ResumeData, SideProject } from "@/lib/resume";
 import { buildDate, formatMonths, isOngoing, monthsOf, totalMonths, type Lang } from "@/lib/period";
 
 // 이력서 한 장 렌더러 (국문/영문 공용).
@@ -13,16 +13,11 @@ const LABELS = {
     career: "경력",
     total: "총",
     current: "재직 중",
-    projects: "대표 프로젝트",
-    problem: "문제",
-    solution: "해결",
-    result: "성과",
     skills: "기술",
     education: "학력 · 자격",
     apps: "개인 프로젝트",
     stack: "기술",
     updated: "최종 업데이트",
-    pdf: "PDF",
     portfolio: "포트폴리오",
   },
   en: {
@@ -31,16 +26,11 @@ const LABELS = {
     career: "Experience",
     total: "Total",
     current: "Current",
-    projects: "Selected projects",
-    problem: "Problem",
-    solution: "Solution",
-    result: "Result",
     skills: "Skills",
     education: "Education · Certifications",
     apps: "Side projects",
     stack: "Stack",
     updated: "Last updated",
-    pdf: "PDF",
     portfolio: "Website",
   },
 } as const;
@@ -53,9 +43,9 @@ const PRINT_FULL_ITEMS = 3;
 // 단위가 붙은 숫자(15초 이상, 700만 개, 1주일, 2~3일, 50대, 300ms …)를 포인트 색·굵게.
 // 단위 없는 숫자(버전 4.0, 날짜 2021.01)는 건드리지 않는다.
 const METRIC_KO =
-  /(\d+(?:[.,]\d+)?(?:\s*~\s*\d+)?\s*(?:만\s*)?(?:ms|주일|개월|시간|초|분|일|년|곳|대|개|건|%)(?:\s*(?:이상|미만))?)/g;
+  /(\d+(?:[.,]\d+)?(?:\s*~\s*\d+)?\s*(?:[만천]\s*)?(?:ms|주일|개월|시간|초|분|일|년|곳|대|개|건|%)(?:\s*(?:이상|미만))?)/g;
 const METRIC_EN =
-  /((?:over |under |about |~)?\d+(?:[.,]\d+)?(?:\s*[-~–]\s*\d+)?\s*(?:million|M|K)?\+?\s*(?:ms|s|sec(?:onds?)?|min(?:utes?)?|hours?|hrs?|days?|weeks?|months?|years?|servers?|suppliers?|products?|markets?|languages?|items?|records?|%))/gi;
+  /((?:over |under |about |~)?\d+(?:[.,]\d+)?(?:\s*[-~–]\s*\d+)?\s*(?:million|M|K)?\+?\s*(?:milliseconds|ms|seconds?|secs?|minutes?|mins?|hours?|hrs?|days?|weeks?|months?|years?|servers?|suppliers?|products?|marketplaces?|markets?|languages?|items?|records?|s|%)(?![a-z]))/gi;
 
 function Hi({ text, lang }: { text: string; lang: Lang }) {
   const parts = text.split(lang === "en" ? METRIC_EN : METRIC_KO);
@@ -159,7 +149,7 @@ function Company({ company, index, lang, t }: { company: CareerCompany; index: n
 
         <div className="mt-3 space-y-4 print:mt-2 print:space-y-2">
           {company.items.map((item, itemIndex) => (
-            <div key={`${item.title}-${item.period}`} className={`item ${printBrief(itemIndex) ? "print-brief break-inside-avoid" : ""}`}>
+            <div key={`${item.title}-${item.period}`} className={`item ${item.bullets.length + item.achievements.length > 0 ? "has-list" : ""} ${printBrief(itemIndex) ? "print-brief break-inside-avoid" : ""}`}>
               <p className="ttl flex flex-wrap items-baseline gap-x-2">
                 <span className="font-semibold">{item.title}</span>
                 <span className="muted text-[14px] tabular-nums print:text-[8.5pt]">{item.period}</span>
@@ -172,36 +162,6 @@ function Company({ company, index, lang, t }: { company: CareerCompany; index: n
         </div>
       </TwoCol>
     </article>
-  );
-}
-
-function Project({ project, lang, t }: { project: FeaturedProject; lang: Lang; t: Labels }) {
-  return (
-    <TwoCol
-      className="rule-t py-4 first:border-t-0 first:pt-0 break-inside-avoid print:py-2"
-      left={<p className="muted text-[14px] tabular-nums print:text-[8.5pt]">{project.period}</p>}
-    >
-      <h3 className="font-semibold">{project.title}</h3>
-      <p className="muted text-[15px] print:text-[9pt]">{project.company}</p>
-      <p className="ink2 mt-1">{project.role}</p>
-      <dl className="mt-1 space-y-0.5">
-        {(
-          [
-            [t.problem, project.problem],
-            [t.solution, project.solution],
-            [t.result, project.result],
-          ] as const
-        ).map(([label, body]) => (
-          <div key={label} className="grid grid-cols-[4.5rem_minmax(0,1fr)] print:grid-cols-[16mm_minmax(0,1fr)]">
-            <dt className="muted">{label}</dt>
-            <dd>
-              <Hi text={body} lang={lang} />
-            </dd>
-          </div>
-        ))}
-      </dl>
-      <Keywords items={project.tech} label={t.stack} />
-    </TwoCol>
   );
 }
 
@@ -232,7 +192,6 @@ export default function Resume({ data, lang, banner }: { data: ResumeData; lang:
   const t = LABELS[lang];
   const total = totalMonths(data.career.map((c) => c.period));
   const updated = buildDate();
-  const pdfHref = lang === "ko" ? "/resume-ko.pdf" : null;
 
   return (
     <main
@@ -262,11 +221,6 @@ export default function Resume({ data, lang, banner }: { data: ResumeData; lang:
             <a href={data.website} target="_blank" rel="noopener noreferrer" className="link">
               {data.website.replace("https://", "")}
             </a>
-            {pdfHref ? (
-              <a href={pdfHref} className="link print:hidden">
-                {t.pdf}
-              </a>
-            ) : null}
             <span className="muted">{data.location}</span>
           </p>
           <p className="muted mt-1 text-[13px] print:text-[8pt]">
@@ -300,13 +254,6 @@ export default function Resume({ data, lang, banner }: { data: ResumeData; lang:
       >
         {data.career.map((company, index) => (
           <Company key={company.company} company={company} index={index} lang={lang} t={t} />
-        ))}
-      </Section>
-
-      {/* 대표 프로젝트는 경력 과제와 내용이 겹쳐 PDF에서는 뺀다(쪽수 절약) */}
-      <Section id="projects" title={t.projects} className="print:hidden">
-        {data.featuredProjects.map((project) => (
-          <Project key={project.title} project={project} lang={lang} t={t} />
         ))}
       </Section>
 

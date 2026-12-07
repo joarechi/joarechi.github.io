@@ -64,6 +64,11 @@ li::marker {
   }
 }
 
+/* 과제 한 줄 설명은 세부 줄과 내용이 겹치므로, 세부 줄이 있으면 숨긴다(PDF 요약 줄에서만 보임) */
+.has-list .dom {
+  display: none;
+}
+
 /* 인쇄(PDF): A4, 흰 바탕 고정 */
 @page {
   size: A4;
@@ -98,6 +103,7 @@ li::marker {
   }
   /* 요약 과제는 "제목 기간 — 설명" 한 줄로 */
   .print-brief .ttl,
+  .print-brief.has-list .dom,
   .print-brief .dom {
     display: inline;
   }

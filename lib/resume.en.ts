@@ -29,53 +29,11 @@ const resumeDataEn: ResumeData = {
       evidence: ["Objective comparison of alternatives", "Mutual feedback", "Organized priority criteria"],
     },
   ],
-  featuredProjects: [
-    {
-      title: "Elasticsearch Search Implementation",
-      company: "UPIT Korea",
-      period: "2026.07 ~ Present",
-      role: "UPIT Korea. Solely responsible for building the Elasticsearch server, designing indices, and implementing indexing/DB synchronization.",
-      problem: "With DB LIKE search and no per-tenant DB normalization, customers with over 1 million records had screen load times of over 15 seconds.",
-      solution: "Built an Elasticsearch server, designed index templates and indices, then implemented an indexing system and DB → Elasticsearch synchronization.",
-      result: "Same customer's screen load time: over 15 seconds → under 1 second.",
-      tech: ["Elasticsearch", "Index templates", "DB synchronization"],
-    },
-    {
-      title: "UDC Product Multi-field Change Detection",
-      company: "UPIT Korea",
-      period: "2026.07 ~ Present",
-      role: "UPIT Korea. Solely designed and implemented multi-field change detection on top of the existing wholesaler collector.",
-      problem: "Checked changes across about 500 suppliers and about 7 million products only one field per day, delaying delivery of stock and price changes.",
-      solution: "Changed the structure to check 6 fields at once: stock status, price, option name, product name, detailed description, and images.",
-      result: "Full product change reflection cycle: 1 week → 2–3 days.",
-      tech: ["Product collection", "Change detection", "Large-scale product data"],
-    },
-    {
-      title: "AI Service Operation and Enhancement",
-      company: "Gabia C&S",
-      period: "2026.01 ~ 2026.05",
-      role: "Operated and enhanced keyword/category recommendation based on product name analysis and an image cropping AI service.",
-      problem: "The recommendation logic and image processing results did not fully match practical business rules, requiring operational quality improvements.",
-      solution: "Tuned recommendation rules to match business criteria, and improved edge case exception handling and quality monitoring.",
-      result: "Improved both accuracy and operational efficiency, and stably embedded the AI feature into the business process.",
-      tech: ["Python", "FastAPI", "PyTorch", "torchvision", "Faster R-CNN", "OpenCV"],
-    },
-    {
-      title: "Java Spring Renewal",
-      company: "Gabia C&S",
-      period: "2021.01 ~ 2023.12",
-      role: "Migrated a C# WinForm-based market management solution and Windows Service backend to a Java Spring Boot API.",
-      problem: "The OS-dependent structure and legacy interfaces made maintenance and extension difficult.",
-      solution: "Redesigned the interface between WinForm and the new API server and simplified the communication structure.",
-      result: "Achieved an average 300ms reduction in server response time and saved 80 hours per month in operational resources.",
-      tech: ["Java", "Spring Boot", "JPA", "MyBatis"],
-    },
-  ],
   career: [
     {
       company: "UPIT Korea",
       period: "2026.07 ~ Present",
-      role: "Full-stack Engineer / Assistant Manager",
+      role: "Senior Software Engineer",
       domains: "WinForms-based solution, user/headquarters web, search/product integration, server infrastructure/security",
       intro:
         "WinForms-based solution company. Responsible for introducing a search engine, product change detection, marketplace integration, user web/headquarters web renewal, and server management/monitoring/security system implementation.",
@@ -88,14 +46,13 @@ const resumeDataEn: ResumeData = {
           domains: "Elasticsearch search implementation, UDC product multi-field change detection, GS Market integration (all solo)",
           skills: ["Elasticsearch", "Search indexing", "DB synchronization", "Product collection", "Marketplace API integration"],
           bullets: [
-            "Built an Elasticsearch server, designed index templates and indices, and implemented an indexing system with DB → Elasticsearch synchronization",
-            "Designed and implemented UDC product multi-field change detection on top of the existing wholesaler collector: checked 6 fields at once (stock status, price, option name, product name, detailed description, images) across about 500 suppliers and about 7 million products (previously one field per day)",
-            "Integrated GS Market: covered the full process of product registration/modification, order collection, invoice transmission, claim collection, and inquiry collection/response",
+            "Elasticsearch implementation (solo): built the server, designed index templates and indices, and implemented the indexing system with DB → Elasticsearch synchronization",
+            "UDC product multi-field change detection (solo): designed and implemented on top of the existing wholesaler collector, checking 6 fields at once — stock status, price, option name, product name, detailed description, images (previously one field per day)",
+            "GS Market integration (solo): covered the full process of product registration/modification, order collection, invoice transmission, claim collection, and inquiry collection/response. Development under 1 month, about 3 months including partner coordination and integration testing",
           ],
           achievements: [
             "Reduced screen load time for customers with over 1 million records — previously over 15 seconds due to DB LIKE search and lack of per-tenant DB normalization — to under 1 second",
-            "Full product change reflection cycle: 1 week → 2–3 days",
-            "Completed GS Market integration development in under 1 month; about 3 months including vendor coordination and integration testing",
+            "Change-reflection cycle for about 500 suppliers / about 7 million products: 1 week → 2–3 days",
           ],
         },
         {
@@ -122,44 +79,35 @@ const resumeDataEn: ResumeData = {
           skills: ["Ansible", "Grafana", "Prometheus", "CrowdSec", "MariaDB", "rsyslog", "Grafana Alloy", "Loki"],
           bullets: [
             "Introduced Ansible into a server environment with no management system (previously dependent on the hosting provider's reboot/migration during outages) — applied configuration in bulk to 50 tenant DB servers and app/Elasticsearch servers",
-            "Built Grafana + Prometheus monitoring, with Discord alerts on server restart, downtime, or resource threshold breaches",
-            "Introduced CrowdSec to automatically block SSH brute-force login attempts",
-            "Built DB audit logging to prevent recurring incidents caused by the lack of change history tracking in production DBs: MariaDB audit log → rsyslog → Grafana Alloy → Loki → Grafana",
+            "Built Grafana + Prometheus monitoring — Discord alerts on server restart, downtime, or resource threshold breaches, detecting issues before the hosting provider did",
+            "Introduced CrowdSec — automatically blocks tens of thousands of SSH brute-force login attempts per week",
+            "Built DB audit logging (MariaDB audit log → rsyslog → Grafana Alloy → Loki → Grafana) — enables lookup of who did what and when on production DB changes, preventing recurring incidents caused by the lack of change history tracking",
           ],
-          achievements: [
-            "Applied and managed configuration for 50 DB servers at once",
-            "Detected server issues before the hosting provider did",
-            "Automatically blocked tens of thousands of SSH brute-force login attempts per week",
-            "Enabled lookup of who did what and when on production DB operations",
-          ],
+          achievements: [],
         },
       ],
     },
     {
       company: "Gabia C&S",
       period: "2020.11 ~ 2026.05",
-      role: "Full-stack Engineer / Team Lead",
+      role: "Team Lead / Senior Software Engineer",
       domains: "E-commerce SaaS, product management, order/shipping, AI service, cloud operations",
       intro:
         "Developed and operated product, order, shipping, and AI features and infrastructure for an e-commerce SaaS, and served as team lead.",
-      stack: ["Java", "Spring Boot", "JPA", "MyBatis", "NestJS", "Python", "FastAPI", "PyTorch", "OpenCV", "Elasticsearch", "LibreChat", "RAG", "Vector DB"],
+      stack: ["Java", "Spring Boot", "JPA", "MyBatis", "NestJS", "Kubernetes", "ArgoCD", "Python", "FastAPI", "PyTorch", "OpenCV", "Elasticsearch", "LibreChat", "RAG", "Vector DB"],
       items: [
         {
           title: "AI Service Operation",
           period: "2025.11 ~ 2026.05",
           role: "",
-          domains: "Product detail image cropping, keyword/category recommendation",
-          skills: ["AI", "Recommendation logic", "Image processing", "Operational enhancement"],
+          domains: "Automatic category recommendation based on product name, detail image cropping",
+          skills: ["Python", "FastAPI", "PyTorch", "OpenCV", "Category recommendation", "Image processing"],
           bullets: [
-            "Tuned keyword/category recommendation logic based on product name analysis",
-            "Monitored the quality of the detail description image cropping AI service",
-            "Improved exception handling logic for edge cases such as misrecognition",
+            "Automatically recommends a category from the product name at product registration",
+            "Bulk category recommendation for up to 5,000 items via Excel upload",
+            "Monitored the quality of the detail description image cropping AI service and improved exception handling for misrecognition and other edge cases",
           ],
-          achievements: [
-            "Improved recommendation accuracy to match practical business rules",
-            "Improved operational efficiency of the image cropping service",
-            "Established a quality monitoring system for the AI feature",
-          ],
+          achievements: [],
         },
         {
           title: "Product/Shipping System",
@@ -172,11 +120,16 @@ const resumeDataEn: ResumeData = {
             "Designed the order management DB and search engine indexing structure",
             "Developed and stabilized the shipping management API",
           ],
-          achievements: [
-            "Completed the launch of the product management SaaS",
-            "Optimized order search performance",
-            "Improved the stability of shipping data processing",
-          ],
+          achievements: ["Launched the product-management SaaS"],
+        },
+        {
+          title: "Kubernetes · ArgoCD Blue-green Deployment",
+          period: "",
+          role: "",
+          domains: "Migrated API servers, new web servers, workers, etc. to Kubernetes and introduced ArgoCD blue-green deployment",
+          skills: ["Kubernetes", "ArgoCD", "Blue-green deployment"],
+          bullets: [],
+          achievements: ["Eliminated service downtime during deployments (zero-downtime deploys)"],
         },
         {
           title: "Added RAG to Internal AI Platform",
@@ -262,17 +215,14 @@ const resumeDataEn: ResumeData = {
           title: "Java Spring Renewal",
           period: "2022.01 ~ 2022.09",
           role: "",
-          domains: "Legacy web service cleanup, consolidated migration of main/product/shipping/inventory APIs",
-          skills: ["Java", "Spring Boot", "API integration", "Legacy modernization"],
+          domains: "Migrated a C# WinForm market management solution and Windows Service backend to a Java Spring Boot API",
+          skills: ["Java", "Spring Boot", "JPA", "MyBatis"],
           bullets: [
-            "Cleaned up the legacy web service and simplified its structure",
-            "Consolidated and migrated main/product/shipping/inventory APIs",
-            "Reorganized the backend structure on Java Spring",
+            "Migrated a C# WinForm market management solution and Windows Service backend to a Java Spring Boot API",
+            "Consolidated and migrated main/product/shipping/inventory APIs, and cleaned up the legacy web service",
+            "Redesigned the interface between WinForm and the new API server and simplified the communication structure",
           ],
-          achievements: [
-            "Simplified service structure",
-            "Improved maintainability and scalability",
-          ],
+          achievements: ["Cut average server response time by 300ms and saved 80 hours of operations work per month"],
         },
         {
           title: "Standard Category Matching",
@@ -359,11 +309,11 @@ const resumeDataEn: ResumeData = {
     {
       company: "Jejudo.com",
       period: "2017.07 ~ 2020.11",
-      role: "Full-stack Engineer / Assistant Manager",
+      role: "Software Engineer",
       domains: "Flight booking, partner API, payment, refund automation",
       intro:
         "Built flight partner APIs and a payment platform, and was responsible for automating booking, payment, and refund flows.",
-      stack: ["SOAP", "KCP", "Allat", "Naver Pay", "Smile Pay", "KakaoTalk notification messages"],
+      stack: [".NET", "Go (API)", "MSSQL", "SOAP", "KCP", "Allat", "Naver Pay", "Smile Pay", "KakaoTalk notification messages"],
       items: [
         {
           title: "Naver Pay Integration",
@@ -529,7 +479,7 @@ const resumeDataEn: ResumeData = {
     {
       company: "Prepis Korea",
       period: "2014.09 ~ 2016.08",
-      role: "Full-stack Engineer / Staff",
+      role: "Software Engineer",
       domains: "Financial payment, encryption, high-availability servers",
       intro: "Secured financial security and operational stability through card payment encryption compliant with the Credit Finance Act and payment server redundancy.",
       stack: [".NET", "Android WebView"],
@@ -574,7 +524,7 @@ const resumeDataEn: ResumeData = {
           skills: ["Server redundancy", "Point payment", "HA", ".NET"],
           bullets: [
             "Integrated CJ partner point payment",
-            "Built a redundant server system",
+            "Built a redundant 3-server configuration",
             "Revised the incident response structure",
           ],
           achievements: [

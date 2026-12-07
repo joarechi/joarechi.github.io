@@ -1,8 +1,9 @@
-// 빌드 결과(out/)를 잠깐 띄워 Chrome 헤드리스로 인쇄 → public/resume-ko.pdf + out/resume-ko.pdf
+// 빌드 결과(out/)를 잠깐 띄워 Chrome 헤드리스로 인쇄 → dist-private/resume-ko.pdf
+// 공개 배포(out/, public/)에는 넣지 않는다. dist-private/는 .gitignore 대상.
 // npm run build 뒤 postbuild로 자동 실행. 브라우저가 없으면 경고만 하고 넘어간다(빌드는 실패시키지 않음).
 // 인쇄 모양은 app/globals.css의 @page / @media print 규칙을 따른다.
 import http from "node:http";
-import { createReadStream, existsSync, statSync, copyFileSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { createReadStream, existsSync, statSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 
@@ -14,6 +15,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = path.join(root, "out");
+const pdfDir = path.join(root, "dist-private");
 const targets = [{ route: "/", file: "resume-ko.pdf" }];
 
 const candidates = [
@@ -52,9 +54,9 @@ server.listen(0, "127.0.0.1", async () => {
   // 이미 떠 있는 Chrome과 프로필이 겹치면 헤드리스가 멈추므로 임시 프로필을 쓴다.
   const profile = mkdtempSync(path.join(os.tmpdir(), "resume-pdf-"));
   try {
-    mkdirSync(path.join(root, "public"), { recursive: true });
+    mkdirSync(pdfDir, { recursive: true });
     for (const { route, file } of targets) {
-      const outPdf = path.join(outDir, file);
+      const outPdf = path.join(pdfDir, file);
       await run(
         chrome,
         [
@@ -70,8 +72,7 @@ server.listen(0, "127.0.0.1", async () => {
         ],
         { timeout: 90000 },
       );
-      copyFileSync(outPdf, path.join(root, "public", file));
-      console.log(`[pdf] ${file} (${Math.round(statSync(outPdf).size / 1024)} KB)`);
+      console.log(`[pdf] dist-private/${file} (${Math.round(statSync(outPdf).size / 1024)} KB)`);
     }
   } catch (error) {
     console.warn("[pdf] 생성 실패:", error.message);
