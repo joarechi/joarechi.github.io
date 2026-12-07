@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar";
 
 export const metadata: Metadata = {
   title: "조두현 | 풀스택 개발자 포트폴리오",
-  description: "10년+ 경력 풀스택 개발자 조두현의 포트폴리오 — Java, Spring, NestJS, Next.js, AI 자동화 플랫폼",
+  description: "11년 차 풀스택 개발자 조두현의 포트폴리오 — Java, Spring, NestJS, 인프라 자동화, AI 서비스, iOS 앱",
   icons: {
     icon: "/icon.svg",
     apple: "/icon.svg",

@@ -57,6 +57,16 @@ export type LeadershipHighlight = {
   evidence: string[];
 };
 
+export type SideProject = {
+  name: string;
+  subtitle: string;
+  platform: string;
+  status: string;
+  desc: string;
+  points: string[];
+  links: { label: string; href: string }[];
+};
+
 export type ResumeData = {
   name: string;
   role: string;
@@ -70,6 +80,8 @@ export type ResumeData = {
   featuredProjects: FeaturedProject[];
   leadershipHighlights: LeadershipHighlight[];
   career: CareerCompany[];
+  sideProjectsIntro: string;
+  sideProjects: SideProject[];
   skills: SkillGroup[];
   education: EducationItem[];
   certifications: CertificationItem[];
@@ -78,7 +90,7 @@ export type ResumeData = {
 const resumeData: ResumeData = {
   name: "조두현",
   role: "11년 차 풀스택 개발자",
-  status: "구직중",
+  status: "재직 중",
   location: "Seoul, Korea",
   email: "joarechi@gmail.com",
   github: "https://github.com/joarechi",
@@ -90,14 +102,14 @@ const resumeData: ResumeData = {
       desc: "이커머스, 항공, 금융 결제 도메인에서 운영과 전환을 함께 경험했습니다.",
     },
     {
-      value: "3개",
+      value: "4곳",
       label: "핵심 회사",
-      desc: "가비아씨엔에스, 제주도닷컴, 프레피스코리아에서 실무를 쌓았습니다.",
+      desc: "유피트코리아, 가비아씨엔에스, 제주도닷컴, 프레피스코리아",
     },
     {
-      value: "AI / RAG",
+      value: "인프라 · AI",
       label: "최근 집중",
-      desc: "AI 추천, 이미지 크롭, 사내 지식 검색 기능을 실무에 적용했습니다.",
+      desc: "서버 자동화·보안·관측 체계 도입, AI 추천·RAG 실무 적용",
     },
   ],
   heroTags: [
@@ -110,6 +122,7 @@ const resumeData: ResumeData = {
     "Kubernetes",
     "Kafka",
     "ArgoCD",
+    "Ansible",
     "MySQL",
     "Elasticsearch",
     "LibreChat",
@@ -171,6 +184,58 @@ const resumeData: ResumeData = {
   ],
   career: [
     {
+      company: "유피트코리아",
+      period: "2026.07 ~ 현재",
+      role: "풀스택 개발자 / 대리",
+      domains: "WinForms 기반 솔루션, 사용자·본사 웹, 검색·상품 연동, 서버 인프라·보안",
+      intro:
+        "WinForms 기반 솔루션을 제공하는 회사에서 사용자웹·본사웹 리뉴얼, 검색엔진 도입과 상품·마켓 연동, 테넌트 서버 자동화와 보안·관측 체계 구축을 맡고 있습니다.",
+      items: [
+        {
+          title: "웹 리뉴얼",
+          period: "[확인: 기간]",
+          role: "",
+          domains: "사용자웹 · 본사웹 리뉴얼",
+          skills: ["웹 리뉴얼", "[확인: 프론트엔드 스택]", "[확인: 백엔드 스택]"],
+          bullets: [
+            "사용자웹 리뉴얼",
+            "본사웹 리뉴얼",
+            "[확인: 리뉴얼 범위 — 화면 개편, 프론트 구조 전환, API 정리 중 어디까지]",
+          ],
+          achievements: ["[확인: 성과 — 예: 페이지 로딩 시간, 유지보수 시간, 문의 감소 등 수치]"],
+        },
+        {
+          title: "검색 · 상품 연동",
+          period: "[확인: 기간]",
+          role: "",
+          domains: "검색엔진 도입, UDC 상품 다중 변동 체크, GS마켓 연동",
+          skills: ["검색엔진", "상품 데이터", "마켓 API 연동", "[확인: 검색엔진 종류]"],
+          bullets: [
+            "검색엔진 도입 [확인: Elasticsearch / OpenSearch 등 엔진 종류]",
+            "UDC 상품 다중 변동 체크 [확인: UDC 정식 명칭, 감지 항목(가격·재고·옵션 등)]",
+            "GS마켓 연동",
+          ],
+          achievements: ["[확인: 성과 — 예: 검색 응답 시간, 변동 감지 주기·누락 감소, 연동 상품 수]"],
+        },
+        {
+          title: "인프라 · 보안 · 관측",
+          period: "[확인: 기간]",
+          role: "",
+          domains: "테넌트 서버 Ansible 자동화, DB 감사기록 시스템, APM 구축, CrowdSec 도입 (iwinv 서버)",
+          skills: ["Ansible", "CrowdSec", "APM", "DB 감사기록", "iwinv", "[확인: APM 도구]"],
+          bullets: [
+            "테넌트 서버 Ansible 도입으로 서버 구성 자동화",
+            "DB 감사기록 시스템 도입 [확인: DB 종류, 구현 방식]",
+            "APM 구축 [확인: 도구 — Pinpoint / Scouter / Elastic APM 등]",
+            "CrowdSec 도입으로 서버 침입 탐지·차단",
+          ],
+          achievements: [
+            "[확인: 성과 — 예: 테넌트 서버 대수, 서버 세팅 시간 변화, 차단 건수, 장애 탐지 시간]",
+          ],
+        },
+      ],
+    },
+    {
       company: "가비아씨엔에스",
       period: "2020.11 ~ 2026.05",
       role: "풀스택 개발자 / 팀장",
@@ -180,7 +245,7 @@ const resumeData: ResumeData = {
       items: [
         {
           title: "AI 서비스 운영",
-          period: "2025.11 ~ 현재",
+          period: "2025.11 ~ 2026.05",
           role: "",
           domains: "상품 상세 이미지 크롭, 키워드/카테고리 추천",
           skills: ["AI", "추천 로직", "이미지 처리", "운영 고도화"],
@@ -617,6 +682,61 @@ const resumeData: ResumeData = {
       ],
     },
   ],
+  sideProjectsIntro:
+    "두두랩스(개인사업자)로 iOS 앱을 혼자 기획·디자인·개발하고, App Store 출시와 ASO·수익화까지 운영합니다.",
+  sideProjects: [
+    {
+      name: "데이카운트",
+      subtitle: "DayCount: Photo Countdown",
+      platform: "iOS · Android [확인: Android는 개발 중, Google Play 미공개]",
+      status: "App Store 출시 · v1.9.3",
+      desc: "사진과 함께 기념일·디데이를 세는 카운트다운 앱. 8개 언어로 출시해 해외 다운로드 비중이 절반 이상입니다.",
+      points: [
+        "SwiftUI + 홈 화면 위젯, 기획부터 출시까지 1인 개발",
+        "8개 언어(한·영·일·중 번체·독·프·스·포) 스토어 문구·스크린샷 현지화(ASO)",
+        "StoreKit 2 인앱 결제, AdMob 보상형 광고 [확인: 현재 출시 버전 반영 여부, 유료 광고 집행 여부]",
+        "Android는 Kotlin + Jetpack Compose 네이티브로 별도 개발",
+        "다운로드 수 [확인]",
+      ],
+      links: [
+        { label: "App Store", href: "https://apps.apple.com/app/id6834637942" },
+        { label: "소개 페이지", href: "https://dudulabs-dev.github.io/daycount/" },
+      ],
+    },
+    {
+      name: "내일근무",
+      subtitle: "교대근무 캘린더",
+      platform: "iOS",
+      status: "App Store 심사 중 · v1.0",
+      desc: "교대근무자를 위한 근무 일정 캘린더 앱입니다.",
+      points: ["기획·디자인·개발 1인", "[확인: 핵심 기능 한 줄 — 예: 근무 패턴 자동 반복, 위젯]"],
+      links: [{ label: "소개 페이지", href: "https://dudulabs-dev.github.io/shiftcal/" }],
+    },
+    {
+      name: "뎃레디",
+      subtitle: "아빠 임신 준비 가이드",
+      platform: "iOS",
+      status: "TestFlight 테스트 중",
+      desc: "예비 아빠를 위한 임신 준비 가이드 앱입니다.",
+      points: ["기획·디자인·개발 1인", "[확인: 핵심 기능 한 줄]"],
+      links: [],
+    },
+    {
+      name: "머슬메모리",
+      subtitle: "헬스 운동 기록",
+      platform: "iOS",
+      status: "App Store 출시 · v1.3",
+      desc: "머신별 증량을 빠르게 기록하는 운동 기록 앱. 직접 쓰려고 만들었습니다.",
+      points: [
+        "운동 카드 중심 기록, 휴식 타이머 잠금화면 표시(Live Activity)",
+        "[확인: 본인용 앱 — 포트폴리오 노출 여부]",
+      ],
+      links: [
+        { label: "App Store", href: "https://apps.apple.com/app/id6834974384" },
+        { label: "소개 페이지", href: "https://dudulabs-dev.github.io/musclememory/" },
+      ],
+    },
+  ],
   skills: [
     {
       category: "Backend",
@@ -632,7 +752,11 @@ const resumeData: ResumeData = {
     },
     {
       category: "DevOps & Infrastructure",
-      items: ["Kubernetes", "Docker", "ArgoCD", "GitOps", "Grafana", "Prometheus", "Git", "GitHub", "SVN"],
+      items: ["Kubernetes", "Docker", "ArgoCD", "GitOps", "Ansible", "CrowdSec", "APM", "Grafana", "Prometheus", "Git", "GitHub", "SVN"],
+    },
+    {
+      category: "Mobile",
+      items: ["SwiftUI", "WidgetKit", "StoreKit 2", "App Store Connect API", "Kotlin", "Jetpack Compose"],
     },
     {
       category: "AI & Data",
