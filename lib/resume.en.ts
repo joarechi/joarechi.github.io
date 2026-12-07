@@ -82,7 +82,7 @@ const resumeDataEn: ResumeData = {
       ],
     },
     {
-      company: "Gabia C&S",
+      company: "Gabia CNS",
       period: "2020.11 ~ 2026.05",
       role: "Team Lead / Senior Software Engineer",
       domains: "E-commerce SaaS, product management, order/shipping, AI service, cloud operations",
