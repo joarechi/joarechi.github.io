@@ -24,7 +24,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ko">
-      <body className="bg-[#f7f4ee] text-slate-900">
+      <body className="bg-white text-[#1d1d1f]">
         <Navbar />
         {children}
       </body>
