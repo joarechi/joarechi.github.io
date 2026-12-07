@@ -8,6 +8,8 @@ export type CareerItem = {
   skills: string[];
   bullets: string[];
   achievements: string[];
+  // PDF에서 제목·한 줄 설명만 싣는 과제(웹은 전부 표시)
+  brief?: boolean;
 };
 
 export type CareerCompany = {
@@ -91,6 +93,11 @@ const resumeData: ResumeData = {
   bio: "이커머스 상품·주문·배송, 항공권 예약·결제, 카드 결제 보안 시스템을 개발하고 운영했습니다. 지금은 유피트코리아에서 웹 리뉴얼, 검색, 서버 인프라·보안을 맡고 있습니다.",
   leadershipHighlights: [
     {
+      title: "팀장",
+      body: "가비아씨엔에스 입사 2년차부터, 최대 7명: 코드 리뷰, 업무 분배·일정 관리, 신입·주니어 온보딩, 채용 면접",
+      evidence: [],
+    },
+    {
       title: "표준화",
       body: "API 응답·예외 처리 규격과 카테고리·상품 데이터 기준을 정리해 팀 공통 기준으로 운영했습니다.",
       evidence: ["API 응답 및 예외 처리 표준화", "카테고리/상품 데이터 표준화", "운영 기준 정리"],
@@ -99,11 +106,6 @@ const resumeData: ResumeData = {
       title: "전환 관리",
       body: "레거시를 Java Spring으로 옮길 때 영향 범위와 전환 순서를 먼저 정하고 단계적으로 전환했습니다.",
       evidence: ["Java Spring 리뉴얼", "인터페이스 재설계", "단계적 전환 안정화"],
-    },
-    {
-      title: "의사결정",
-      body: "개발 방향이 갈리면 대안별 영향 범위와 우선순위를 비교해 결정했습니다.",
-      evidence: ["객관적 대안 비교", "상호 피드백", "우선순위 기준 정리"],
     },
   ],
   career: [
@@ -165,30 +167,122 @@ const resumeData: ResumeData = {
       company: "가비아씨엔에스",
       period: "2020.11 ~ 2026.05",
       role: "풀스택 개발자 / 팀장",
-      domains: "이커머스 SaaS, 상품 관리, 주문/배송, AI 서비스, 클라우드 운영",
+      domains: "설치형(WinForm) → 웹 SaaS 전환, 상품 데이터 모델, 마켓 연동, 주문 수집, AI 서비스, 클라우드 운영",
       intro:
-        "이커머스 SaaS의 상품·주문·배송·AI 기능과 인프라를 개발·운영했고, 팀장을 맡았습니다.",
+        "설치형(WinForm) 마켓 관리 솔루션을 웹 SaaS로 전환하면서 상품 데이터 모델·마켓 연동 엔진·주문 수집 구조를 직접 설계·개발하고, 팀장으로 실행을 이끌었습니다.",
       stack: ["Java", "Spring Boot", "JPA", "MyBatis", "NestJS", "Kubernetes", "ArgoCD", "Python", "FastAPI", "PyTorch", "OpenCV", "Elasticsearch", "LibreChat", "RAG", "Vector DB"],
+      // 전환 흐름 순(2021 연동 → 2022 API 전환 → 2023 데이터·보안 → 2024 신규 SaaS → 2025 런칭·K8s·AI)
       items: [
         {
-          title: "AI 서비스 운영",
-          period: "2025.11 ~ 2026.05",
+          title: "마켓·물류 API 연동",
+          period: "2021.01 ~ 2021.10",
           role: "",
-          domains: "상품명 기반 카테고리 자동 추천, 상세 이미지 크롭",
-          skills: ["Python", "FastAPI", "PyTorch", "OpenCV", "카테고리 추천", "이미지 처리"],
+          domains: "11번가·쿠팡 API 재연동, 굿스플로 3PL 연동, 카카오 톡스토어 신규 연동",
+          skills: ["API 연동", "상품·주문 동기화", "3PL 연동", "송장 자동화"],
           bullets: [
-            "상품 등록 시 상품명으로 카테고리 자동 추천",
-            "엑셀 업로드로 최대 5천 건 카테고리 일괄 추천",
-            "상세설명 이미지 크롭 AI 서비스 품질 모니터링, 오인식 등 예외 처리 보완",
+            "11번가 API 최신 규격 전환, 상품 등록·수정 동기화 로직 고도화",
+            "쿠팡 배송 관리 API 최신화, 대량 주문 처리 안정화",
+            "굿스플로 3PL 물류 인터페이스 구축, 송장 자동화",
+            "카카오 톡스토어 신규 마켓 상품·주문 관리 API 연동",
+          ],
+          achievements: [],
+          brief: true,
+        },
+        {
+          title: "Java Spring 리뉴얼",
+          period: "2022.01 ~ 2022.09",
+          role: "",
+          domains: "WinForm 백엔드 전체 기능을 Java Spring Boot API로 전환",
+          skills: ["Java", "Spring Boot", "JPA", "MyBatis"],
+          bullets: [
+            "C# WinForm 마켓 관리 솔루션·Windows Service 백엔드 전체 기능을 Spring Boot API로 전환 — 2인 개발, API 100개 이상",
+            "메인·상품·배송·재고 API 통합 전환, 레거시 웹서비스 정리",
+            "WinForm과 신규 API 서버 간 인터페이스 재설계, 통신 구조 단순화",
+          ],
+          achievements: ["상품 목록 조회 응답 시간 평균 300ms 단축", "반복 운영 업무 자동화로 월 80시간 절감"],
+        },
+        {
+          title: "표준 카테고리 매칭",
+          period: "2022.04 ~ 2022.06",
+          role: "",
+          domains: "7개 마켓 대응 표준 카테고리 매칭 프로그램 개발",
+          skills: ["카테고리 매칭", "데이터 표준화"],
+          bullets: [
+            "7개 마켓 대응 표준 카테고리 매칭 프로그램 개발",
+            "카테고리·상품 데이터 표준화, 마켓별 등록 규칙 정리",
+          ],
+          achievements: [],
+          brief: true,
+        },
+        {
+          title: "데이터 구조 개선",
+          period: "2023.04 ~ 2023.10",
+          role: "",
+          domains: "상품 키 BIGINT 확장, 개발 DB 통합",
+          skills: ["DB 설계", "데이터 이관"],
+          bullets: [
+            "상품 키가 INT 한도(약 21억)에 근접해 BIGINT로 확장, 점검 시간 내 이관",
+            "상품·주문·작업관리·통계 4개로 나뉜 개발 DB를 1개로 통합",
           ],
           achievements: [],
         },
         {
-          title: "상품/배송 시스템",
+          title: "보안 · 규제 대응",
+          period: "2023.05 ~ 2023.06",
+          role: "",
+          domains: "개인정보보호 자율규제 점검 조치, 개인정보 마스킹, 비밀번호 정책",
+          skills: ["개인정보 마스킹", "비밀번호 정책"],
+          bullets: [
+            "개인정보보호 자율규제 점검 조치",
+            "주문자 이름·연락처·주소를 화면뿐 아니라 DB 저장 단계부터 마스킹",
+            "비밀번호 정책 정비",
+          ],
+          achievements: [],
+        },
+        {
+          title: "신규 SaaS 핵심 개발",
+          period: "2024.02 ~ 2024.12",
+          role: "",
+          domains: "상품 데이터 모델, 마켓 연동 엔진, 주문 수집 구조",
+          skills: ["DB 모델링", "마켓 API 연동", "큐·워커", "예약 수집"],
+          bullets: [
+            "상품 데이터 모델 설계·개발",
+            "마켓 연동 엔진 설계·개발: 스마트스토어·쿠팡·11번가·G마켓·옥션·롯데온 등",
+            "주문 수집 구조 설계·개발: 셀러 약 2천 명, 셀러당 1회 수백 건의 주문을 큐·워커로 병렬 수집 + 예약 수집",
+          ],
+          achievements: [],
+        },
+        {
+          title: "템플릿 · 배송정보 API",
+          period: "2024.07 ~ 2024.12",
+          role: "",
+          domains: "상품 등록 템플릿 구조 개편, 배송정보 API 개발",
+          skills: ["템플릿 관리", "배송정보 API"],
+          bullets: [
+            "마켓 계정마다 따로 만들던 상품 등록 세트(배송 템플릿 등)를 세트 하나에 여러 계정을 연결하는 구조로 개편 — 중복 설정 제거",
+            "배송정보 API 개발",
+          ],
+          achievements: [],
+        },
+        {
+          title: "사내 AI 플랫폼 RAG 추가",
+          period: "2025.01 ~ 2025.03",
+          role: "",
+          domains: "LibreChat에 사내 문서 기반 RAG 추가",
+          skills: ["LibreChat", "RAG", "Vector DB", "LLM"],
+          bullets: [
+            "사내 문서 기반 RAG 아키텍처 설계, 벡터 DB 연동",
+            "RagChain 기반 내부 지식 답변 기능 추가",
+          ],
+          achievements: [],
+          brief: true,
+        },
+        {
+          title: "상품 · 배송 시스템 런칭",
           period: "2025.04 ~ 2025.12",
           role: "",
           domains: "상품관리, 주문관리 DB, 검색 색인, 배송 API",
-          skills: ["SaaS", "DB 설계", "검색 색인", "배송 API"],
+          skills: ["DB 설계", "검색 색인", "배송 API"],
           bullets: [
             "상품관리 QA 및 기능 고도화",
             "주문관리 DB 설계 및 검색엔진 색인 구조 설계",
@@ -206,177 +300,17 @@ const resumeData: ResumeData = {
           achievements: [],
         },
         {
-          title: "사내 AI 플랫폼 RAG 추가",
-          period: "2025.01 ~ 2025.03",
+          title: "AI 서비스 운영",
+          period: "2025.11 ~ 2026.05",
           role: "",
-          domains: "LibreChat, RAG, 벡터 DB, 내부 지식 검색",
-          skills: ["LibreChat", "RAG", "Vector DB", "LLM"],
+          domains: "상품명 기반 카테고리 자동 추천, 상세 이미지 크롭",
+          skills: ["Python", "FastAPI", "PyTorch", "OpenCV", "카테고리 추천", "이미지 처리"],
           bullets: [
-            "사내 문서 기반 RAG 아키텍처 설계",
-            "벡터 데이터베이스 연동",
-            "RagChain 기반 내부 지식 답변 기능 추가",
+            "상품 등록 시 상품명으로 카테고리 자동 추천",
+            "엑셀 업로드로 최대 5천 건 카테고리 일괄 추천",
+            "상세설명 이미지 크롭 AI 서비스 품질 모니터링, 오인식 등 예외 처리 보완",
           ],
-          achievements: [
-            "반복 질의 프로세스 개선 시도",
-            "RAG 시스템 설계/답변 정교화 경험 확보",
-          ],
-        },
-        {
-          title: "SaaS 플랫폼 고도화",
-          period: "2024.07 ~ 2024.12",
-          role: "",
-          domains: "11번가 연동, 템플릿 관리, 배송정보 API 개발",
-          skills: ["API 연동", "템플릿 관리", "배송정보 API"],
-          bullets: [
-            "11번가 연동 및 플랫폼 고도화",
-            "템플릿 관리 기능 개선",
-            "배송정보 API 개발",
-          ],
-          achievements: [
-            "외부 연동 범위 확대",
-            "플랫폼 운영 편의성 개선",
-          ],
-        },
-        {
-          title: "SaaS 플랫폼 개발",
-          period: "2024.02 ~ 2024.12",
-          role: "",
-          domains: "신규 플랫폼 기술 스택 선정, 데이터 모델링, 백엔드 개발",
-          skills: ["플랫폼 설계", "DB 모델링", "백엔드 개발"],
-          bullets: [
-            "신규 플랫폼 기술 스택 선정",
-            "데이터 모델링 및 백엔드 개발 주도",
-            "플랫폼 초기 구조 설계",
-          ],
-          achievements: [
-            "신규 플랫폼 개발 기반 마련",
-            "서비스 구조 설계 경험 확보",
-          ],
-        },
-        {
-          title: "데이터 구조 개선",
-          period: "2023.04 ~ 2023.10",
-          role: "",
-          domains: "대용량 대응 상품 키 확장, 분산 개발 DB 통합 구축, 확장성 확보",
-          skills: ["DB 통합", "대용량 대응", "상품 키 확장"],
-          bullets: [
-            "대용량 대응 상품 Key 확장 구조 설계",
-            "분산 개발 DB 통합 구축",
-            "상품 데이터 확장성 확보",
-          ],
-          achievements: [
-            "기존 데이터 구조의 확장 한계 해결",
-            "대량 상품 처리 성능 개선",
-          ],
-        },
-        {
-          title: "보안 및 규제 대응",
-          period: "2023.05 ~ 2023.06",
-          role: "",
-          domains: "개인정보보호 자율규제 점검 조치, 마스킹, 비밀번호 정책",
-          skills: ["개인정보 마스킹", "비밀번호 정책", "컴플라이언스"],
-          bullets: [
-            "개인정보보호 자율규제 점검 조치",
-            "민감정보 마스킹 처리",
-            "비밀번호 정책 및 보안 설정 정비",
-          ],
-          achievements: [
-            "보안 점검 대응 체계 확보",
-            "컴플라이언스 준수 수준 향상",
-          ],
-        },
-        {
-          title: "Java Spring 리뉴얼",
-          period: "2022.01 ~ 2022.09",
-          role: "",
-          domains: "C# WinForm 마켓 관리 솔루션·Windows Service 백엔드를 Java Spring Boot API로 전환",
-          skills: ["Java", "Spring Boot", "JPA", "MyBatis"],
-          bullets: [
-            "C# WinForm 마켓 관리 솔루션·Windows Service 백엔드를 Java Spring Boot API로 전환",
-            "메인·상품·배송·재고 API 통합 전환, 레거시 웹서비스 정리",
-            "WinForm과 신규 API 서버 간 인터페이스 재설계, 통신 구조 단순화",
-          ],
-          achievements: ["서버 응답 시간 평균 300ms 단축, 월 80시간 운영 리소스 절감"],
-        },
-        {
-          title: "표준 카테고리 매칭",
-          period: "2022.04 ~ 2022.06",
-          role: "",
-          domains: "7개 마켓 대응 표준 카테고리 매칭 프로그램 개발",
-          skills: ["표준화", "카테고리 매칭", "데이터 정합성"],
-          bullets: [
-            "7개 마켓 대응 표준 카테고리 매칭 프로그램 개발",
-            "카테고리/상품 데이터 표준화",
-            "마켓별 등록 규칙 정리",
-          ],
-          achievements: [
-            "데이터 표준 체계 확보",
-            "마켓별 운영 복잡도 감소",
-          ],
-        },
-        {
-          title: "11번가 API 재연동",
-          period: "2021.01 ~ 2021.03",
-          role: "",
-          domains: "최신 API 규격 전환 및 상품 등록/수정 동기화 로직 고도화",
-          skills: ["API 연동", "동기화", "상품 관리"],
-          bullets: [
-            "최신 API 규격 전환",
-            "상품 등록/수정 동기화 로직 고도화",
-            "연동 예외 처리 및 안정성 보완",
-          ],
-          achievements: [
-            "API 연동 안정성 개선",
-            "상품 데이터 동기화 품질 향상",
-          ],
-        },
-        {
-          title: "쿠팡 API 재연동",
-          period: "2021.04 ~ 2021.06",
-          role: "",
-          domains: "배송 관리 API 최신화 및 대량 주문 처리 안정화",
-          skills: ["API 연동", "배송 관리", "대량 주문 처리"],
-          bullets: [
-            "배송 관리 API 최신화",
-            "대량 주문 처리 안정화 로직 구현",
-            "주문/배송 흐름 점검 및 예외 처리 보완",
-          ],
-          achievements: [
-            "대량 주문 처리 안정성 향상",
-            "배송 관리 API 운영 품질 개선",
-          ],
-        },
-        {
-          title: "굿스플로 연동",
-          period: "2021.07 ~ 2021.08",
-          role: "",
-          domains: "3PL 물류 솔루션 인터페이스 구축 및 송장 자동화",
-          skills: ["3PL 연동", "송장 자동화", "물류 인터페이스"],
-          bullets: [
-            "3PL 물류 솔루션 인터페이스 구축",
-            "송장 자동화 프로세스 개발",
-            "배송 후속 처리 흐름 정리",
-          ],
-          achievements: [
-            "수동 송장 처리 업무 절감",
-            "물류 연동 안정성 확보",
-          ],
-        },
-        {
-          title: "톡스토어 API 연동",
-          period: "2021.08 ~ 2021.10",
-          role: "신규 마켓",
-          domains: "카카오 톡스토어 신규 마켓 상품 및 주문 관리 API 연동",
-          skills: ["API 연동", "상품 관리", "주문 관리"],
-          bullets: [
-            "카카오 톡스토어 신규 마켓 상품/주문 관리 API 연동",
-            "마켓별 연동 규격 차이 대응",
-            "상품·주문 처리 흐름 정리",
-          ],
-          achievements: [
-            "신규 마켓 연동 속도 향상",
-            "상품/주문 관리 운영 기반 확보",
-          ],
+          achievements: [],
         },
       ],
     },

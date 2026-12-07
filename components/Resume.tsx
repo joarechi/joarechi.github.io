@@ -37,15 +37,12 @@ const LABELS = {
 
 type Labels = (typeof LABELS)[Lang];
 
-// 인쇄 때 세부 줄까지 싣는 가비아 과제 수(앞에서부터)
-const PRINT_FULL_ITEMS = 3;
-
 // 단위가 붙은 숫자(15초 이상, 700만 개, 1주일, 2~3일, 50대, 300ms …)를 포인트 색·굵게.
 // 단위 없는 숫자(버전 4.0, 날짜 2021.01)는 건드리지 않는다.
 const METRIC_KO =
-  /(\d+(?:[.,]\d+)?(?:\s*~\s*\d+)?\s*(?:[만천]\s*)?(?:ms|주일|개월|시간|초|분|일|년|곳|대|개|건|%)(?:\s*(?:이상|미만))?)/g;
+  /(\d+(?:[.,]\d+)?(?:\s*~\s*\d+)?\s*(?:[만천]\s*)?(?:ms|주일|개월|시간|초|분|일|년|곳|대|개|건|명|억|인|%)(?:\s*(?:이상|미만))?)/g;
 const METRIC_EN =
-  /((?:over |under |about |~)?\d+(?:[.,]\d+)?(?:\s*[-~–]\s*\d+)?\s*(?:million|M|K)?\+?\s*(?:milliseconds|ms|seconds?|secs?|minutes?|mins?|hours?|hrs?|days?|weeks?|months?|years?|servers?|suppliers?|products?|marketplaces?|markets?|languages?|items?|records?|s|%)(?![a-z]))/gi;
+  /((?<![A-Za-z])(?:over |under |about |~)?\d+(?:[.,]\d+)?(?:\s*[-~–]\s*\d+)?\s*(?:million|billion|M|K)?\+?\s*(?:milliseconds|ms|seconds?|secs?|minutes?|mins?|hours?|hrs?|days?|weeks?|months?|years?|servers?|suppliers?|products?|marketplaces?|markets?|languages?|items?|records?|sellers?|APIs|engineers?|s|%)(?![a-z]))/gi;
 
 function Hi({ text, lang }: { text: string; lang: Lang }) {
   const parts = text.split(lang === "en" ? METRIC_EN : METRIC_KO);
@@ -125,8 +122,8 @@ function TwoCol({ left, children, className = "" }: { left: ReactNode; children:
 function Company({ company, index, lang, t }: { company: CareerCompany; index: number; lang: Lang; t: Labels }) {
   const months = monthsOf(company.period);
   const ongoing = isOngoing(company.period);
-  // PDF(A4 2~3쪽)에서는 최근 두 회사의 앞쪽 과제만 세부 줄을 싣고, 나머지는 제목·한 줄 설명만.
-  const printBrief = (itemIndex: number) => index >= 2 || (index === 1 && itemIndex >= PRINT_FULL_ITEMS);
+  // PDF(A4 2~3쪽)에서는 최근 두 회사 과제만 세부 줄을 싣고(brief 표시 과제 제외), 나머지는 제목·한 줄 설명만.
+  const printBrief = (itemIndex: number) => index >= 2 || Boolean(company.items[itemIndex].brief);
   return (
     <article className="rule-t py-6 first:border-t-0 first:pt-0 print:py-3">
       <TwoCol
