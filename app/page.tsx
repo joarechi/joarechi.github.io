@@ -2,7 +2,31 @@ import type { ReactNode } from "react";
 import { loadResumeData } from "@/lib/resume";
 import type { CareerCompany, FeaturedProject, SideProject } from "@/lib/resume";
 
-// 디자인 기준: docs/design-notes.md (흰 바탕, 시스템 폰트, 강조색 #0066cc 하나, 표·목록 기반)
+// 디자인 기준: docs/design-notes.md (흰 바탕, 시스템 폰트, 표·목록 기반)
+// 색: 링크 #0066cc, 포인트 #007AFF(회사명·경력 기간·성과 숫자) 두 가지만.
+const ACCENT = "text-[#007AFF]";
+
+// 성과 숫자(15초 이상, 700만 개, 1주일, 2~3일, 50대, 300ms 등)를 찾아 포인트 색·굵게.
+// 단위가 붙은 숫자만 잡아서 버전(4.0)·연도(2021.01)는 건드리지 않는다.
+const METRIC =
+  /(\d+(?:[.,]\d+)?(?:\s*~\s*\d+)?\s*(?:만\s*)?(?:ms|주일|개월|시간|초|분|일|년|곳|대|개|건|%)(?:\s*(?:이상|미만))?)/g;
+
+function Hi({ text }: { text: string }) {
+  const parts = text.split(METRIC);
+  return (
+    <>
+      {parts.map((part, index) =>
+        index % 2 === 1 ? (
+          <strong key={index} className={`font-semibold ${ACCENT}`}>
+            {part}
+          </strong>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  );
+}
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
@@ -17,7 +41,9 @@ function List({ items }: { items: string[] }) {
   return (
     <ul className="list-disc space-y-1 pl-5 marker:text-[#86868b]">
       {items.map((item) => (
-        <li key={item}>{item}</li>
+        <li key={item}>
+          <Hi text={item} />
+        </li>
       ))}
     </ul>
   );
@@ -30,10 +56,10 @@ function Comma({ items }: { items: string[] }) {
 // 기간 | 내용 두 칸 줄 맞춤 (폰에서는 위아래)
 const COLS = "sm:grid-cols-[10.5rem_minmax(0,1fr)]";
 
-function Row({ left, children }: { left: ReactNode; children: ReactNode }) {
+function Row({ left, children, accent = false }: { left: ReactNode; children: ReactNode; accent?: boolean }) {
   return (
     <div className={`grid gap-x-6 gap-y-0.5 py-3 ${COLS}`}>
-      <div className="text-[15px] tabular-nums text-[#6e6e73]">{left}</div>
+      <div className={`text-[15px] tabular-nums ${accent ? `font-semibold ${ACCENT}` : "text-[#6e6e73]"}`}>{left}</div>
       <div className="min-w-0">{children}</div>
     </div>
   );
@@ -51,7 +77,7 @@ function CareerBlock({ company, period, role, intro, items, open }: CareerCompan
   return (
     <article className="py-6 first:pt-0">
       <div className="flex flex-wrap items-baseline gap-x-3">
-        <h3 className="text-[19px] font-semibold">{company}</h3>
+        <h3 className={`text-[19px] font-semibold ${ACCENT}`}>{company}</h3>
         <span className="text-[15px] text-[#6e6e73]">
           {role} · {period}
         </span>
@@ -115,7 +141,9 @@ function ProjectRow({ title, period, role, problem, solution, result, tech }: Fe
           ].map(([label, body]) => (
             <div key={label} className="grid grid-cols-[2.75rem_minmax(0,1fr)]">
               <dt className="font-semibold">{label}</dt>
-              <dd className="text-[#424245]">{body}</dd>
+              <dd className="text-[#424245]">
+                <Hi text={body} />
+              </dd>
             </div>
           ))}
         </dl>
@@ -188,8 +216,8 @@ export default async function Home() {
       <Section id="summary" title="경력 요약">
         <div className="divide-y divide-[#e8e8ed] border-t border-[#e8e8ed]">
           {data.career.map((company) => (
-            <Row key={company.company} left={company.period}>
-              <span className="font-semibold">{company.company}</span>
+            <Row key={company.company} left={company.period} accent>
+              <span className={`font-semibold ${ACCENT}`}>{company.company}</span>
               <span className="text-[#6e6e73]"> · {company.role}</span>
               <p className="text-[15px] text-[#6e6e73]">{company.domains}</p>
             </Row>
