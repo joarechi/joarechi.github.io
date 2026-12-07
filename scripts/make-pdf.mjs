@@ -1,0 +1,82 @@
+// 빌드 결과(out/)를 잠깐 띄워 Chrome 헤드리스로 인쇄 → public/resume-ko.pdf + out/resume-ko.pdf
+// npm run build 뒤 postbuild로 자동 실행. 브라우저가 없으면 경고만 하고 넘어간다(빌드는 실패시키지 않음).
+// 인쇄 모양은 app/globals.css의 @page / @media print 규칙을 따른다.
+import http from "node:http";
+import { createReadStream, existsSync, statSync, copyFileSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
+
+// 같은 프로세스의 서버가 응답해야 하므로 동기 실행(execFileSync)은 쓰면 안 된다.
+const run = promisify(execFile);
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const outDir = path.join(root, "out");
+const targets = [{ route: "/", file: "resume-ko.pdf" }];
+
+const candidates = [
+  process.env.CHROME_PATH,
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "/usr/bin/google-chrome",
+  "/usr/bin/google-chrome-stable",
+  "/usr/bin/chromium",
+  "/usr/bin/chromium-browser",
+].filter(Boolean);
+const chrome = candidates.find((p) => existsSync(p));
+
+if (!existsSync(outDir)) {
+  console.warn("[pdf] out/ 없음 — next build 먼저 실행");
+  process.exit(0);
+}
+if (!chrome) {
+  console.warn("[pdf] Chrome/Chromium을 찾지 못해 PDF 생성을 건너뜀 (CHROME_PATH로 지정 가능)");
+  process.exit(0);
+}
+
+const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".woff2": "font/woff2" };
+
+const server = http.createServer((req, res) => {
+  let p = decodeURIComponent((req.url || "/").split("?")[0]);
+  let file = path.join(outDir, p);
+  if (!file.startsWith(outDir)) return res.writeHead(403).end();
+  if (existsSync(file) && statSync(file).isDirectory()) file = path.join(file, "index.html");
+  if (!existsSync(file)) return res.writeHead(404).end();
+  res.writeHead(200, { "Content-Type": types[path.extname(file)] || "application/octet-stream" });
+  createReadStream(file).pipe(res);
+});
+
+server.listen(0, "127.0.0.1", async () => {
+  const { port } = server.address();
+  // 이미 떠 있는 Chrome과 프로필이 겹치면 헤드리스가 멈추므로 임시 프로필을 쓴다.
+  const profile = mkdtempSync(path.join(os.tmpdir(), "resume-pdf-"));
+  try {
+    mkdirSync(path.join(root, "public"), { recursive: true });
+    for (const { route, file } of targets) {
+      const outPdf = path.join(outDir, file);
+      await run(
+        chrome,
+        [
+          "--headless=new",
+          "--disable-gpu",
+          "--no-sandbox",
+          "--no-first-run",
+          "--no-default-browser-check",
+          `--user-data-dir=${profile}`,
+          "--no-pdf-header-footer",
+          `--print-to-pdf=${outPdf}`,
+          `http://127.0.0.1:${port}${route}`,
+        ],
+        { timeout: 90000 },
+      );
+      copyFileSync(outPdf, path.join(root, "public", file));
+      console.log(`[pdf] ${file} (${Math.round(statSync(outPdf).size / 1024)} KB)`);
+    }
+  } catch (error) {
+    console.warn("[pdf] 생성 실패:", error.message);
+  } finally {
+    rmSync(profile, { recursive: true, force: true });
+    server.close();
+  }
+});

@@ -1,11 +1,6 @@
-export type HeroStat = {
-  value: string;
-  label: string;
-  desc: string;
-};
-
 export type FeaturedProject = {
   title: string;
+  company: string;
   period: string;
   role: string;
   problem: string;
@@ -26,10 +21,13 @@ export type CareerItem = {
 
 export type CareerCompany = {
   company: string;
+  // "YYYY.MM ~ YYYY.MM" 또는 "YYYY.MM ~ 현재" — 재직 기간은 이 값에서 자동 계산
   period: string;
   role: string;
   domains: string;
   intro: string;
+  // 회사 단위 기술 키워드 한 줄 (사실 확인된 것만)
+  stack: string[];
   items: CareerItem[];
 };
 
@@ -69,14 +67,17 @@ export type SideProject = {
 
 export type ResumeData = {
   name: string;
+  // 직무 한 줄
+  headline: string;
   role: string;
-  status: string;
   location: string;
   email: string;
   github: string;
+  website: string;
+  // 사진 칸: 사용자 결정 전까지 showPhoto false (public/ 아래 경로)
+  photo: string;
+  showPhoto: boolean;
   bio: string;
-  heroStats: HeroStat[];
-  heroTags: string[];
   featuredProjects: FeaturedProject[];
   leadershipHighlights: LeadershipHighlight[];
   career: CareerCompany[];
@@ -89,44 +90,15 @@ export type ResumeData = {
 
 const resumeData: ResumeData = {
   name: "조두현",
+  headline: "풀스택 개발자 · 이커머스 백엔드/인프라",
   role: "11년 차 풀스택 개발자",
-  status: "재직 중",
   location: "Seoul, Korea",
   email: "joarechi@gmail.com",
   github: "https://github.com/joarechi",
+  website: "https://joarechi.github.io",
+  photo: "/profile.jpg",
+  showPhoto: false,
   bio: "이커머스 상품·주문·배송, 항공권 예약·결제, 카드 결제 보안 시스템을 개발하고 운영했습니다. 지금은 유피트코리아에서 웹 리뉴얼, 검색, 서버 인프라·보안을 맡고 있습니다.",
-  heroStats: [
-    {
-      value: "11년+",
-      label: "경력",
-      desc: "이커머스, 항공, 금융 결제 도메인에서 운영과 전환을 함께 경험했습니다.",
-    },
-    {
-      value: "4곳",
-      label: "핵심 회사",
-      desc: "유피트코리아, 가비아씨엔에스, 제주도닷컴, 프레피스코리아",
-    },
-    {
-      value: "인프라 · AI",
-      label: "최근 집중",
-      desc: "서버 자동화·보안·관측 체계 도입, AI 추천·RAG 실무 적용",
-    },
-  ],
-  heroTags: [
-    "Java",
-    "Spring Boot",
-    "NestJS",
-    "Node.js",
-    "TypeScript",
-    "Docker",
-    "Kubernetes",
-    "Kafka",
-    "ArgoCD",
-    "Ansible",
-    "MySQL",
-    "Elasticsearch",
-    "LibreChat",
-  ],
   leadershipHighlights: [
     {
       title: "표준화",
@@ -147,6 +119,7 @@ const resumeData: ResumeData = {
   featuredProjects: [
     {
       title: "Elasticsearch 검색 도입",
+      company: "유피트코리아",
       period: "2026.07 ~ 현재",
       role: "유피트코리아. Elasticsearch 서버 구축부터 인덱스 설계, 색인·DB 동기화까지 단독으로 맡았습니다.",
       problem: "DB LIKE 검색에 테넌트별 DB 정규화도 안 되어 있어, 100만 건 이상 고객은 화면 로딩이 15초 이상 걸렸습니다.",
@@ -156,6 +129,7 @@ const resumeData: ResumeData = {
     },
     {
       title: "UDC 상품 다중 변동 체크",
+      company: "유피트코리아",
       period: "2026.07 ~ 현재",
       role: "유피트코리아. 기존 도매처 수집기 위에 다중 변동 체크를 단독으로 설계·구현했습니다.",
       problem: "도매처 약 500곳, 상품 약 700만 개의 변동을 하루 한 항목씩만 체크해 품절·가격 변동 전달이 늦었습니다.",
@@ -165,6 +139,7 @@ const resumeData: ResumeData = {
     },
     {
       title: "AI 서비스 기능 운영 및 고도화",
+      company: "가비아씨엔에스",
       period: "2026.01 ~ 2026.05",
       role: "상품명 분석 기반 키워드/카테고리 추천과 이미지 크롭 AI 서비스를 운영하고 고도화했습니다.",
       problem: "추천 로직과 이미지 처리 결과가 실무 규칙과 완전히 맞지 않아 운영 품질 보완이 필요했습니다.",
@@ -174,6 +149,7 @@ const resumeData: ResumeData = {
     },
     {
       title: "Java Spring 리뉴얼",
+      company: "가비아씨엔에스",
       period: "2021.01 ~ 2023.12",
       role: "C# WinForm 기반 마켓 관리 솔루션과 Windows Service 백엔드를 Java Spring Boot API로 전환했습니다.",
       problem: "OS 종속 구조와 레거시 인터페이스 때문에 유지보수와 확장이 어려웠습니다.",
@@ -190,6 +166,7 @@ const resumeData: ResumeData = {
       domains: "WinForms 기반 솔루션, 사용자·본사 웹, 검색·상품 연동, 서버 인프라·보안",
       intro:
         "WinForms 기반 솔루션 회사. 검색엔진 도입, 상품 변동 체크, 마켓 연동, 사용자웹·본사웹 리뉴얼, 서버 관리·모니터링·보안 체계 도입을 맡고 있습니다.",
+      stack: ["Elasticsearch", "React", "Express", "Redis", "BullMQ", "MariaDB", "Ansible", "Grafana", "Prometheus", "Loki", "CrowdSec"],
       items: [
         {
           title: "검색 · 상품 연동",
@@ -252,6 +229,7 @@ const resumeData: ResumeData = {
       domains: "이커머스 SaaS, 상품 관리, 주문/배송, AI 서비스, 클라우드 운영",
       intro:
         "이커머스 SaaS의 상품·주문·배송·AI 기능과 인프라를 개발·운영했고, 팀장을 맡았습니다.",
+      stack: ["Java", "Spring Boot", "JPA", "MyBatis", "NestJS", "Python", "FastAPI", "PyTorch", "OpenCV", "Elasticsearch", "LibreChat", "RAG", "Vector DB"],
       items: [
         {
           title: "AI 서비스 운영",
@@ -472,6 +450,7 @@ const resumeData: ResumeData = {
       domains: "항공권 예약, 제휴 API, 결제, 환불 자동화",
       intro:
         "항공 제휴 API와 결제 플랫폼을 구축하고 예약·결제·환불 흐름의 자동화를 맡았습니다.",
+      stack: ["SOAP", "KCP", "올앳", "네이버페이", "스마일페이", "카카오 알림톡"],
       items: [
         {
           title: "네이버페이 연동",
@@ -640,6 +619,7 @@ const resumeData: ResumeData = {
       role: "풀스택 개발자 / 사원",
       domains: "금융 결제, 암호화, 고가용성 서버",
       intro: "여전법 준수 카드 결제 암호화와 결제 서버 이중화로 금융 보안과 운영 안정성을 확보했습니다.",
+      stack: [".NET", "Android WebView"],
       items: [
         {
           title: "조회 서비스 개발",

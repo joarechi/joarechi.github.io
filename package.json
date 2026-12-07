@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/make-pdf.mjs",
+    "pdf": "node scripts/make-pdf.mjs",
     "preview": "node scripts/serve-out.mjs",
     "start": "next start",
     "lint": "next lint"

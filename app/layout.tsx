@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
 
 export const metadata: Metadata = {
   title: "조두현 | 풀스택 개발자 포트폴리오",
@@ -24,8 +23,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ko">
-      <body className="bg-white text-[#1d1d1f]">
-        <Navbar />
+      <body>
         {children}
       </body>
     </html>

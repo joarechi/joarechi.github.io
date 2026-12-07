@@ -2,14 +2,109 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  background: #ffffff;
-  scroll-padding-top: 4rem;
+/* 색은 변수로만. 바탕 흰색, 글자 3단계, 선 1단계, 링크 #0066cc, 포인트 #007AFF. */
+:root {
+  --bg: #ffffff;
+  --ink: #1d1d1f;
+  --ink2: #424245;
+  --muted: #6e6e73;
+  --line: #d2d2d7;
+  --link: #0066cc;
+  --accent: #007aff;
+  color-scheme: light;
+}
+
+/* 다크 모드: 시스템 설정을 따름(토글 없음). 같은 파랑의 다크용 값. */
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --ink: #f5f5f7;
+    --ink2: #d2d2d7;
+    --muted: #98989d;
+    --line: #38383a;
+    --link: #2997ff;
+    --accent: #0a84ff;
+    color-scheme: dark;
+  }
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
 }
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", system-ui, sans-serif;
-  background: #ffffff;
-  color: #1d1d1f;
   -webkit-font-smoothing: antialiased;
+}
+
+li::marker {
+  color: var(--muted);
+}
+
+@layer components {
+  .ink2 {
+    color: var(--ink2);
+  }
+  .muted {
+    color: var(--muted);
+  }
+  .accent {
+    color: var(--accent);
+  }
+  .link {
+    color: var(--link);
+  }
+  .link:hover {
+    text-decoration: underline;
+  }
+  .rule-t {
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* 인쇄(PDF): A4, 흰 바탕 고정 */
+@page {
+  size: A4;
+  margin: 12mm 14mm;
+}
+
+@media print {
+  :root {
+    --bg: #ffffff;
+    --ink: #000000;
+    --ink2: #333336;
+    --muted: #6e6e73;
+    --line: #d2d2d7;
+    --link: #0066cc;
+    --accent: #007aff;
+  }
+  html,
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  h2 {
+    break-after: avoid;
+  }
+  /* 오래된 과제는 제목·한 줄 설명만 */
+  .print-brief ul,
+  .item .kw {
+    display: none;
+  }
+  li {
+    break-inside: avoid;
+  }
+  /* 요약 과제는 "제목 기간 — 설명" 한 줄로 */
+  .print-brief .ttl,
+  .print-brief .dom {
+    display: inline;
+  }
+  .print-brief .ttl > span + span {
+    margin-left: 0.4em;
+  }
+  .print-brief .dom::before {
+    content: " — ";
+  }
 }
